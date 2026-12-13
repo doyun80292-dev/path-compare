@@ -53,6 +53,7 @@ int gridNeighbor(const Grid *g, int v, int d) {
 }
 
 unsigned char *pathVisitMark = NULL;
+int *pathExpandOrder = NULL;
 
 /* --- 측정값 · 경로 ------------------------------------------------------ */
 
@@ -63,6 +64,8 @@ void pathStatsReset(PathStats *s) {
     s->expanded = 0;
     s->pushes = 0;
     s->peakOpen = 0;
+    s->pops = 0;
+    s->heapSteps = 0;
     s->extraBytes = 0;
     s->cost = -1;
     s->steps = 0;
@@ -126,6 +129,11 @@ static int heapLess(const HeapItem *a, const HeapItem *b) {
     return a->v < b->v; /* 끝까지 같으면 칸 번호로. 결과가 항상 같게 */
 }
 
+size_t heapSiftSteps = 0;
+size_t heapPadding = 0;
+size_t openSnapshotAt = 0;
+unsigned char *openSnapshot = NULL;
+
 int heapInit(Heap *h, size_t cap) {
     h->size = 0;
     h->cap = cap < 16 ? 16 : cap;
@@ -156,6 +164,7 @@ int heapPush(Heap *h, HeapItem it) {
         }
         h->items[i] = h->items[p];
         i = p;
+        heapSiftSteps++;
     }
     h->items[i] = it;
     return 1;
@@ -178,6 +187,7 @@ HeapItem heapPop(Heap *h) {
         }
         h->items[i] = h->items[c];
         i = c;
+        heapSiftSteps++;
     }
     if (h->size > 0) {
         h->items[i] = last;

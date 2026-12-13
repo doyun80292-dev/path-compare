@@ -32,6 +32,18 @@ typedef struct Heap {
     size_t cap;
 } Heap;
 
+/* 실험용: siftUp · siftDown이 원소를 한 칸 옮길 때마다 1 늘어난다 (힙 크기 탓인지 보려고 셈) */
+extern size_t heapSiftSteps;
+
+/* 실험용 (최종 보고서 5장). 평소엔 0 / NULL이라 탐색에 아무 영향이 없다.
+ *  heapPadding    : 탐색 시작 전에 힙에 "절대 안 꺼내지는" 큰 값을 이만큼 넣어 둔다.
+ *                   확장 순서는 그대로 두고 힙 크기만 키워서, 시간이 힙 크기 탓인지 가른다.
+ *  openSnapshotAt : 확장 칸 수가 이 값이 되는 순간 힙에 든 칸을 openSnapshot에 1로,
+ *                   그때까지 확장한 칸을 2로 적는다. */
+extern size_t heapPadding;
+extern size_t openSnapshotAt;
+extern unsigned char *openSnapshot;
+
 int heapInit(Heap *h, size_t cap);
 void heapFree(Heap *h);
 int heapPush(Heap *h, HeapItem it); /* 모자라면 2배로 늘림. 실패하면 0 */
@@ -41,5 +53,12 @@ HeapItem heapPop(Heap *h);          /* size > 0일 때만 부른다 */
  * 두 방식의 차이가 우선순위에 h를 더하느냐 한 가지뿐이라는 걸 코드로 보이려고 합쳤다 */
 int bestFirstSearch(const Grid *g, int start, int goal, int hUnit, PathStats *stats, int *path,
                     size_t *pathLen);
+
+/* 가중 A* 실험용 (최종 보고서 6장): 우선순위 f = den * g + num * (맨해튼 거리).
+ * num = hUnit, den = 1이면 bestFirstSearch와 똑같다. num/den = w * minCost로 두면
+ * f/den = g + w * h. w > 1이면 h가 과대평가될 수 있어 최적이 깨지는 대신 덜 뒤진다
+ * (consistent한 h에 w를 곱하면 찾은 비용 ≤ w × 최소 비용). */
+int bestFirstSearchWeighted(const Grid *g, int start, int goal, long num, long den,
+                            PathStats *stats, int *path, size_t *pathLen);
 
 #endif

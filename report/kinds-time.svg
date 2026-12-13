@@ -3,47 +3,49 @@
   <text x="20.0" y="30.0" font-size="16" fill="#24292f" text-anchor="start" font-weight="600">지도별 걸린 시간</text>
   <text x="20.0" y="50.0" font-size="11.5" fill="#6e7781" text-anchor="start" font-weight="400">n = 513 · 5회 평균 · 로그 축</text>
   <line x1="78.0" y1="358.0" x2="696.0" y2="358.0" stroke="#dfe1e4" stroke-width="1" stroke-dasharray="none"/>
-  <text x="68.0" y="362.0" font-size="10.5" fill="#6e7781" text-anchor="end" font-weight="400">1</text>
-  <line x1="78.0" y1="222.0" x2="696.0" y2="222.0" stroke="#dfe1e4" stroke-width="1" stroke-dasharray="none"/>
-  <text x="68.0" y="226.0" font-size="10.5" fill="#6e7781" text-anchor="end" font-weight="400">10</text>
+  <text x="68.0" y="362.0" font-size="10.5" fill="#6e7781" text-anchor="end" font-weight="400">0.1</text>
+  <line x1="78.0" y1="267.3" x2="696.0" y2="267.3" stroke="#dfe1e4" stroke-width="1" stroke-dasharray="none"/>
+  <text x="68.0" y="271.3" font-size="10.5" fill="#6e7781" text-anchor="end" font-weight="400">1</text>
+  <line x1="78.0" y1="176.7" x2="696.0" y2="176.7" stroke="#dfe1e4" stroke-width="1" stroke-dasharray="none"/>
+  <text x="68.0" y="180.7" font-size="10.5" fill="#6e7781" text-anchor="end" font-weight="400">10</text>
   <line x1="78.0" y1="86.0" x2="696.0" y2="86.0" stroke="#dfe1e4" stroke-width="1" stroke-dasharray="none"/>
   <text x="68.0" y="90.0" font-size="10.5" fill="#6e7781" text-anchor="end" font-weight="400">100</text>
   <line x1="78.0" y1="358.0" x2="696.0" y2="358.0" stroke="#6e7781" stroke-width="1" stroke-dasharray="none"/>
   <text x="20.0" y="72.0" font-size="11.5" fill="#6e7781" text-anchor="start" font-weight="400">시간 (ms)</text>
-  <rect x="97.7" y="222.7" width="25.1" height="135.3" fill="#0072B2"/>
-  <text x="110.2" y="217.7" font-size="9.5" fill="#6e7781" text-anchor="middle" font-weight="400">9.9</text>
-  <rect x="125.8" y="129.7" width="25.1" height="228.3" fill="#E69F00"/>
-  <text x="138.3" y="124.7" font-size="9.5" fill="#6e7781" text-anchor="middle" font-weight="400">48</text>
-  <rect x="153.8" y="344.8" width="25.1" height="13.2" fill="#009E73"/>
-  <text x="166.4" y="339.8" font-size="9.5" fill="#6e7781" text-anchor="middle" font-weight="400">1.2</text>
+  <rect x="97.7" y="190.2" width="25.1" height="167.8" fill="#0072B2"/>
+  <text x="110.2" y="185.2" font-size="9.5" fill="#6e7781" text-anchor="middle" font-weight="400">7.1</text>
+  <rect x="125.8" y="131.3" width="25.1" height="226.7" fill="#E69F00"/>
+  <text x="138.3" y="126.3" font-size="9.5" fill="#6e7781" text-anchor="middle" font-weight="400">32</text>
+  <rect x="153.8" y="268.9" width="25.1" height="89.1" fill="#009E73"/>
+  <text x="166.4" y="263.9" font-size="9.5" fill="#6e7781" text-anchor="middle" font-weight="400">0.961</text>
   <text x="139.8" y="376.0" font-size="11.5" fill="#24292f" text-anchor="middle" font-weight="400">빈 지도</text>
-  <rect x="221.3" y="206.2" width="25.1" height="151.8" fill="#0072B2"/>
-  <text x="233.8" y="201.2" font-size="9.5" fill="#6e7781" text-anchor="middle" font-weight="400">13</text>
-  <rect x="249.4" y="150.6" width="25.1" height="207.4" fill="#E69F00"/>
-  <text x="261.9" y="145.6" font-size="9.5" fill="#6e7781" text-anchor="middle" font-weight="400">33</text>
-  <rect x="277.4" y="309.2" width="25.1" height="48.8" fill="#009E73"/>
-  <text x="290.0" y="304.2" font-size="9.5" fill="#6e7781" text-anchor="middle" font-weight="400">2.3</text>
+  <rect x="221.3" y="170.7" width="25.1" height="187.3" fill="#0072B2"/>
+  <text x="233.8" y="165.7" font-size="9.5" fill="#6e7781" text-anchor="middle" font-weight="400">12</text>
+  <rect x="249.4" y="140.4" width="25.1" height="217.6" fill="#E69F00"/>
+  <text x="261.9" y="135.4" font-size="9.5" fill="#6e7781" text-anchor="middle" font-weight="400">25</text>
+  <rect x="277.4" y="252.3" width="25.1" height="105.7" fill="#009E73"/>
+  <text x="290.0" y="247.3" font-size="9.5" fill="#6e7781" text-anchor="middle" font-weight="400">1.5</text>
   <text x="263.4" y="376.0" font-size="11.5" fill="#24292f" text-anchor="middle" font-weight="400">무작위 벽</text>
-  <rect x="344.9" y="292.2" width="25.1" height="65.8" fill="#0072B2"/>
-  <text x="357.4" y="287.2" font-size="9.5" fill="#6e7781" text-anchor="middle" font-weight="400">3.0</text>
-  <rect x="373.0" y="232.2" width="25.1" height="125.8" fill="#E69F00"/>
-  <text x="385.5" y="227.2" font-size="9.5" fill="#6e7781" text-anchor="middle" font-weight="400">8.4</text>
-  <rect x="401.0" y="236.8" width="25.1" height="121.2" fill="#009E73"/>
-  <text x="413.6" y="231.8" font-size="9.5" fill="#6e7781" text-anchor="middle" font-weight="400">7.8</text>
+  <rect x="344.9" y="244.0" width="25.1" height="114.0" fill="#0072B2"/>
+  <text x="357.4" y="239.0" font-size="9.5" fill="#6e7781" text-anchor="middle" font-weight="400">1.8</text>
+  <rect x="373.0" y="217.5" width="25.1" height="140.5" fill="#E69F00"/>
+  <text x="385.5" y="212.5" font-size="9.5" fill="#6e7781" text-anchor="middle" font-weight="400">3.5</text>
+  <rect x="401.0" y="216.2" width="25.1" height="141.8" fill="#009E73"/>
+  <text x="413.6" y="211.2" font-size="9.5" fill="#6e7781" text-anchor="middle" font-weight="400">3.7</text>
   <text x="387.0" y="376.0" font-size="11.5" fill="#24292f" text-anchor="middle" font-weight="400">미로</text>
-  <rect x="468.5" y="207.0" width="25.1" height="151.0" fill="#0072B2"/>
-  <text x="481.0" y="202.0" font-size="9.5" fill="#6e7781" text-anchor="middle" font-weight="400">13</text>
-  <rect x="496.6" y="128.6" width="25.1" height="229.4" fill="#E69F00"/>
-  <text x="509.1" y="123.6" font-size="9.5" fill="#6e7781" text-anchor="middle" font-weight="400">49</text>
-  <rect x="524.6" y="117.7" width="25.1" height="240.3" fill="#009E73"/>
-  <text x="537.2" y="112.7" font-size="9.5" fill="#6e7781" text-anchor="middle" font-weight="400">58</text>
+  <rect x="468.5" y="210.7" width="25.1" height="147.3" fill="#0072B2"/>
+  <text x="481.0" y="205.7" font-size="9.5" fill="#6e7781" text-anchor="middle" font-weight="400">4.2</text>
+  <rect x="496.6" y="127.0" width="25.1" height="231.0" fill="#E69F00"/>
+  <text x="509.1" y="122.0" font-size="9.5" fill="#6e7781" text-anchor="middle" font-weight="400">35</text>
+  <rect x="524.6" y="114.5" width="25.1" height="243.5" fill="#009E73"/>
+  <text x="537.2" y="109.5" font-size="9.5" fill="#6e7781" text-anchor="middle" font-weight="400">48</text>
   <text x="510.6" y="376.0" font-size="11.5" fill="#24292f" text-anchor="middle" font-weight="400">지형 비용</text>
-  <rect x="592.1" y="222.3" width="25.1" height="135.7" fill="#0072B2"/>
-  <text x="604.6" y="217.3" font-size="9.5" fill="#6e7781" text-anchor="middle" font-weight="400">10.0</text>
-  <rect x="620.2" y="118.9" width="25.1" height="239.1" fill="#E69F00"/>
-  <text x="632.7" y="113.9" font-size="9.5" fill="#6e7781" text-anchor="middle" font-weight="400">57</text>
-  <rect x="648.2" y="86.0" width="25.1" height="272.0" fill="#009E73"/>
-  <text x="660.8" y="81.0" font-size="9.5" fill="#6e7781" text-anchor="middle" font-weight="400">100</text>
+  <rect x="592.1" y="213.6" width="25.1" height="144.4" fill="#0072B2"/>
+  <text x="604.6" y="208.6" font-size="9.5" fill="#6e7781" text-anchor="middle" font-weight="400">3.9</text>
+  <rect x="620.2" y="124.1" width="25.1" height="233.9" fill="#E69F00"/>
+  <text x="632.7" y="119.1" font-size="9.5" fill="#6e7781" text-anchor="middle" font-weight="400">38</text>
+  <rect x="648.2" y="103.0" width="25.1" height="255.0" fill="#009E73"/>
+  <text x="660.8" y="98.0" font-size="9.5" fill="#6e7781" text-anchor="middle" font-weight="400">65</text>
   <text x="634.2" y="376.0" font-size="11.5" fill="#24292f" text-anchor="middle" font-weight="400">도로망</text>
   <line x1="78.0" y1="390.0" x2="100.0" y2="390.0" stroke="#0072B2" stroke-width="2.4" stroke-dasharray="none"/>
   <circle cx="89.0" cy="390.0" r="3" fill="#0072B2"/>

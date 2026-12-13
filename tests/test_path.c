@@ -303,6 +303,55 @@ static void tools(void) {
            x1 == 16807UL && x2 == 282475249UL && x3 == 1622650073UL);
 }
 
+/* --- 최종 보고서 실험 도구 (가중 A* · 힙 덧넣기 · 계측) ------------------------ */
+
+static void finalExperiments(void) {
+    static const MapKind KINDS[] = {MAP_RANDOM, MAP_TERRAIN, MAP_CITY};
+    static const long W_NUM[] = {5, 3, 2, 3}; /* w = 1.25, 1.5, 2, 3 */
+    static const long W_DEN[] = {4, 2, 1, 1};
+    int sameAsAstar = 1, bound = 1, padSame = 1, countersOk = 1;
+    for (size_t k = 0; k < sizeof(KINDS) / sizeof(KINDS[0]); k++) {
+        Grid g;
+        if (!makeMap(&g, 65, KINDS[k], 7UL)) {
+            continue;
+        }
+        int goal = 65 * 65 - 1;
+        long minCost = gridMinCost(&g);
+        PathStats a, w, d, dp;
+        astarSolve(&g, 0, goal, &a, NULL, NULL);
+        bestFirstSearchWeighted(&g, 0, goal, minCost, 1, &w, NULL, NULL);
+        sameAsAstar &= w.cost == a.cost && w.expanded == a.expanded && w.pushes == a.pushes;
+        long best = bruteMinCost(&g, 0, goal);
+        int *path = (int *)malloc(65 * 65 * sizeof(int));
+        for (size_t i = 0; path != NULL && i < sizeof(W_NUM) / sizeof(W_NUM[0]); i++) {
+            size_t len = 0;
+            bestFirstSearchWeighted(&g, 0, goal, W_NUM[i] * minCost, W_DEN[i], &w, path, &len);
+            /* cost <= w * best  <=>  den * cost <= num * best */
+            bound &= w.found && pathValid(&g, 0, goal, path, len, w.cost) &&
+                     W_DEN[i] * w.cost <= W_NUM[i] * best && w.cost >= best;
+        }
+        free(path);
+        dijkstraSolve(&g, 0, goal, &d, NULL, NULL);
+        heapPadding = 5000;
+        dijkstraSolve(&g, 0, goal, &dp, NULL, NULL);
+        heapPadding = 0;
+        padSame &= dp.cost == d.cost && dp.expanded == d.expanded && dp.peakOpen == d.peakOpen;
+        countersOk &= d.pops >= d.expanded && d.pops <= d.pushes && d.heapSteps > 0;
+        gridFree(&g);
+    }
+    report("astar", "가중 탐색 w = 1은 A*와 똑같다 (비용 · 확장 · 삽입)", sameAsAstar);
+    report("astar", "가중 A* w = 1.25 ~ 3: 최소 ≤ 비용 ≤ w × 최소, 경로 검증", bound);
+    report("dijkstra", "힙 덧넣기는 결과 · 확장 칸 · open 최대를 안 바꾼다", padSame);
+    report("dijkstra", "계측: 확장 ≤ 꺼냄 ≤ 넣음, 힙 이동 > 0", countersOk);
+
+    Grid g;
+    PathStats st;
+    makeMap(&g, 33, MAP_OPEN, 1UL);
+    bfsSolve(&g, 0, 33 * 33 - 1, &st, NULL, NULL);
+    report("bfs", "계측: 꺼냄 = 확장, 힙 이동 0", st.pops == st.expanded && st.heapSteps == 0);
+    gridFree(&g);
+}
+
 int main(void) {
     for (size_t k = 0; k < PATH_ALGORITHM_COUNT; k++) {
         handCases(&PATH_ALGORITHMS[k]);
@@ -312,6 +361,7 @@ int main(void) {
     crossCheck();
     properties();
     tools();
+    finalExperiments();
     printf("\n%d checks, %d failures\n", checks, failures);
     return failures == 0 ? 0 : 1;
 }

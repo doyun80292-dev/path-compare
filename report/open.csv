@@ -1,0 +1,5 @@
+map,n,algo,expanded,snapshotAt,openCells,open1,open3,open7
+city,129,dijkstra,16641,8320,702,6,125,571
+city,129,astar,15902,7951,1986,6,240,1740
+city,513,dijkstra,263169,131584,2832,30,262,2540
+city,513,astar,257702,128851,32705,30,4147,28528

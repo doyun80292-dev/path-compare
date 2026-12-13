@@ -40,9 +40,13 @@ int bfsSolve(const Grid *g, int start, int goal, PathStats *stats, int *path, si
 
     while (head < tail) {
         int v = queue[head++];
+        stats->pops++;
         stats->expanded++;
         if (pathVisitMark != NULL) {
             pathVisitMark[v] = 1;
+        }
+        if (pathExpandOrder != NULL) {
+            pathExpandOrder[stats->expanded - 1] = v;
         }
         if (v == goal) { /* Dijkstra · A*와 맞추려고 "꺼낼 때" 끝낸다 */
             pathFinish(g, parent, start, goal, stats, path, pathLen);

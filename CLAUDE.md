@@ -7,8 +7,8 @@
 ```plaintext
 src/    grid.h · pathctx.h · grid.c · bfs.c · dijkstra.c · astar.c · bench.* · main.c
 tests/  test_path.c
-tools/  plot.py · svgchart.py
-report/ 측정값(csv) · 그래프(svg) · 그림(png)
+tools/  plot.py · svgchart.py · cache.sh
+report/ 측정값(csv) · 그래프(svg) · 그림(png) · 최종 보고서(final-report.html/.pdf)
 slides/ 중간 발표 PDF
 ```
 
@@ -20,7 +20,8 @@ slides/ 중간 발표 PDF
 - 커밋 전에 `make test` 통과 확인.
 - 방식을 추가하면 `src/grid.c`의 `PATH_ALGORITHMS`와 `Makefile`의 `PATH_SRC`에 같이 추가.
 - 세 방식의 비교 조건(이웃 순서, "도착 칸을 꺼낼 때 종료")을 바꾸지 않는다.
-- 발표 · 보고서 숫자는 `make charts`로 만든 `report/*.csv`와 맞아야 한다.
+- 발표 · 보고서 숫자는 `make charts` · `make cache`로 만든 `report/*.csv`와 맞아야 한다.
+- 실험용 전역(`heapPadding`, `openSnapshot`, `pathExpandOrder`, `pathVisitMark`)은 쓰고 나면 0 / NULL로 되돌린다.
 
 ## 실행
 

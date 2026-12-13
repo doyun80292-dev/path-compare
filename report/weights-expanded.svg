@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="420" viewBox="0 0 720 420" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif">
+  <rect width="720" height="420" fill="#fbfbf9"/>
+  <text x="20.0" y="30.0" font-size="16" fill="#24292f" text-anchor="start" font-weight="600">가중 A*: w를 키울 때 확장한 칸</text>
+  <text x="20.0" y="50.0" font-size="11.5" fill="#6e7781" text-anchor="start" font-weight="400">n = 513 · f = g + w·h · 로그-로그 · w = 1이 보통 A*</text>
+  <line x1="78.0" y1="362.0" x2="696.0" y2="362.0" stroke="#dfe1e4" stroke-width="1" stroke-dasharray="none"/>
+  <text x="68.0" y="366.0" font-size="10.5" fill="#6e7781" text-anchor="end" font-weight="400">0.1</text>
+  <line x1="78.0" y1="270.0" x2="696.0" y2="270.0" stroke="#dfe1e4" stroke-width="1" stroke-dasharray="none"/>
+  <text x="68.0" y="274.0" font-size="10.5" fill="#6e7781" text-anchor="end" font-weight="400">1</text>
+  <line x1="78.0" y1="178.0" x2="696.0" y2="178.0" stroke="#dfe1e4" stroke-width="1" stroke-dasharray="none"/>
+  <text x="68.0" y="182.0" font-size="10.5" fill="#6e7781" text-anchor="end" font-weight="400">10</text>
+  <line x1="78.0" y1="86.0" x2="696.0" y2="86.0" stroke="#dfe1e4" stroke-width="1" stroke-dasharray="none"/>
+  <text x="68.0" y="90.0" font-size="10.5" fill="#6e7781" text-anchor="end" font-weight="400">100</text>
+  <line x1="78.0" y1="86.0" x2="78.0" y2="362.0" stroke="#dfe1e4" stroke-width="1" stroke-dasharray="2 4"/>
+  <text x="78.0" y="380.0" font-size="10.5" fill="#6e7781" text-anchor="middle" font-weight="400">1</text>
+  <line x1="163.7" y1="86.0" x2="163.7" y2="362.0" stroke="#dfe1e4" stroke-width="1" stroke-dasharray="2 4"/>
+  <text x="163.7" y="380.0" font-size="10.5" fill="#6e7781" text-anchor="middle" font-weight="400">1.25</text>
+  <line x1="233.7" y1="86.0" x2="233.7" y2="362.0" stroke="#dfe1e4" stroke-width="1" stroke-dasharray="2 4"/>
+  <text x="233.7" y="380.0" font-size="10.5" fill="#6e7781" text-anchor="middle" font-weight="400">1.5</text>
+  <line x1="344.2" y1="86.0" x2="344.2" y2="362.0" stroke="#dfe1e4" stroke-width="1" stroke-dasharray="2 4"/>
+  <text x="344.2" y="380.0" font-size="10.5" fill="#6e7781" text-anchor="middle" font-weight="400">2</text>
+  <line x1="499.9" y1="86.0" x2="499.9" y2="362.0" stroke="#dfe1e4" stroke-width="1" stroke-dasharray="2 4"/>
+  <text x="499.9" y="380.0" font-size="10.5" fill="#6e7781" text-anchor="middle" font-weight="400">3</text>
+  <line x1="696.0" y1="86.0" x2="696.0" y2="362.0" stroke="#dfe1e4" stroke-width="1" stroke-dasharray="2 4"/>
+  <text x="696.0" y="380.0" font-size="10.5" fill="#6e7781" text-anchor="middle" font-weight="400">5</text>
+  <line x1="78.0" y1="362.0" x2="696.0" y2="362.0" stroke="#6e7781" stroke-width="1" stroke-dasharray="none"/>
+  <line x1="78.0" y1="86.0" x2="78.0" y2="362.0" stroke="#6e7781" stroke-width="1" stroke-dasharray="none"/>
+  <text x="387.0" y="406.0" font-size="11.5" fill="#6e7781" text-anchor="middle" font-weight="400">가중치 w</text>
+  <text x="20.0" y="72.0" font-size="11.5" fill="#6e7781" text-anchor="start" font-weight="400">확장 칸 (%)</text>
+  <polyline points="78.0,307.7 163.7,307.7 233.7,307.7 344.2,307.7 499.9,307.7 696.0,307.7" fill="none" stroke="#009E73" stroke-width="2.2" stroke-dasharray="2 3" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="78.0" cy="307.7" r="3.4" fill="#009E73"/>
+  <circle cx="163.7" cy="307.7" r="3.4" fill="#009E73"/>
+  <circle cx="233.7" cy="307.7" r="3.4" fill="#009E73"/>
+  <circle cx="344.2" cy="307.7" r="3.4" fill="#009E73"/>
+  <circle cx="499.9" cy="307.7" r="3.4" fill="#009E73"/>
+  <circle cx="696.0" cy="307.7" r="3.4" fill="#009E73"/>
+  <polyline points="78.0,243.2 163.7,259.7 233.7,276.8 344.2,281.8 499.9,284.1 696.0,284.8" fill="none" stroke="#8c4799" stroke-width="2.2" stroke-dasharray="4 2 1 2" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="78.0" cy="243.2" r="3.4" fill="#8c4799"/>
+  <circle cx="163.7" cy="259.7" r="3.4" fill="#8c4799"/>
+  <circle cx="233.7" cy="276.8" r="3.4" fill="#8c4799"/>
+  <circle cx="344.2" cy="281.8" r="3.4" fill="#8c4799"/>
+  <circle cx="499.9" cy="284.1" r="3.4" fill="#8c4799"/>
+  <circle cx="696.0" cy="284.8" r="3.4" fill="#8c4799"/>
+  <polyline points="78.0,149.5 163.7,149.6 233.7,149.6 344.2,149.7 499.9,149.8 696.0,150.9" fill="none" stroke="#CC79A7" stroke-width="2.2" stroke-dasharray="1 3" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="78.0" cy="149.5" r="3.4" fill="#CC79A7"/>
+  <circle cx="163.7" cy="149.6" r="3.4" fill="#CC79A7"/>
+  <circle cx="233.7" cy="149.6" r="3.4" fill="#CC79A7"/>
+  <circle cx="344.2" cy="149.7" r="3.4" fill="#CC79A7"/>
+  <circle cx="499.9" cy="149.8" r="3.4" fill="#CC79A7"/>
+  <circle cx="696.0" cy="150.9" r="3.4" fill="#CC79A7"/>
+  <polyline points="78.0,86.0 163.7,86.0 233.7,86.0 344.2,86.6 499.9,224.7 696.0,300.8" fill="none" stroke="#0072B2" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="78.0" cy="86.0" r="3.4" fill="#0072B2"/>
+  <circle cx="163.7" cy="86.0" r="3.4" fill="#0072B2"/>
+  <circle cx="233.7" cy="86.0" r="3.4" fill="#0072B2"/>
+  <circle cx="344.2" cy="86.6" r="3.4" fill="#0072B2"/>
+  <circle cx="499.9" cy="224.7" r="3.4" fill="#0072B2"/>
+  <circle cx="696.0" cy="300.8" r="3.4" fill="#0072B2"/>
+  <polyline points="78.0,86.8 163.7,249.8 233.7,267.8 344.2,271.8 499.9,283.0 696.0,282.8" fill="none" stroke="#E69F00" stroke-width="2.2" stroke-dasharray="7 4" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="78.0" cy="86.8" r="3.4" fill="#E69F00"/>
+  <circle cx="163.7" cy="249.8" r="3.4" fill="#E69F00"/>
+  <circle cx="233.7" cy="267.8" r="3.4" fill="#E69F00"/>
+  <circle cx="344.2" cy="271.8" r="3.4" fill="#E69F00"/>
+  <circle cx="499.9" cy="283.0" r="3.4" fill="#E69F00"/>
+  <circle cx="696.0" cy="282.8" r="3.4" fill="#E69F00"/>
+  <line x1="78.0" y1="386.0" x2="100.0" y2="386.0" stroke="#009E73" stroke-width="2.4" stroke-dasharray="2 3"/>
+  <circle cx="89.0" cy="386.0" r="3" fill="#009E73"/>
+  <text x="106.0" y="390.0" font-size="11.5" fill="#24292f" text-anchor="start" font-weight="400">빈 지도</text>
+  <line x1="165.1" y1="386.0" x2="187.1" y2="386.0" stroke="#8c4799" stroke-width="2.4" stroke-dasharray="4 2 1 2"/>
+  <circle cx="176.1" cy="386.0" r="3" fill="#8c4799"/>
+  <text x="193.1" y="390.0" font-size="11.5" fill="#24292f" text-anchor="start" font-weight="400">무작위 벽</text>
+  <line x1="263.7" y1="386.0" x2="285.7" y2="386.0" stroke="#CC79A7" stroke-width="2.4" stroke-dasharray="1 3"/>
+  <circle cx="274.7" cy="386.0" r="3" fill="#CC79A7"/>
+  <text x="291.7" y="390.0" font-size="11.5" fill="#24292f" text-anchor="start" font-weight="400">미로</text>
+  <line x1="332.7" y1="386.0" x2="354.7" y2="386.0" stroke="#0072B2" stroke-width="2.4" stroke-dasharray="none"/>
+  <circle cx="343.7" cy="386.0" r="3" fill="#0072B2"/>
+  <text x="360.7" y="390.0" font-size="11.5" fill="#24292f" text-anchor="start" font-weight="400">지형 비용</text>
+  <line x1="431.3" y1="386.0" x2="453.3" y2="386.0" stroke="#E69F00" stroke-width="2.4" stroke-dasharray="7 4"/>
+  <circle cx="442.3" cy="386.0" r="3" fill="#E69F00"/>
+  <text x="459.3" y="390.0" font-size="11.5" fill="#24292f" text-anchor="start" font-weight="400">도로망</text>
+</svg>

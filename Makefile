@@ -4,6 +4,7 @@
 #   make run     비교 표 출력
 #   make test    유닛 테스트
 #   make charts  측정 → report/ 아래에 CSV와 그림(SVG, PNG)을 다시 만든다
+#   make cache   valgrind로 캐시 미스 시뮬레이션 → report/cache.csv (최종 보고서 5장)
 #   make asan    AddressSanitizer · UBSan을 붙여 테스트
 #   make debug   디버그 심볼을 넣어 빌드 (VS Code의 F5가 쓴다)
 #   make clean   빌드 산출물 정리
@@ -14,7 +15,7 @@ CC ?= gcc
 CFLAGS ?= -std=c17 -Wall -Wextra -O2
 DEBUGFLAGS ?= -std=c17 -Wall -Wextra -g -O0
 
-.PHONY: all run run-c test test-c charts asan debug clean
+.PHONY: all run run-c test test-c charts cache asan debug clean
 
 all: test
 
@@ -31,6 +32,9 @@ test-c: tests/test_path.out
 # 그래프는 표준 모듈만 쓰는 tools/plot.py가 SVG · PNG로 직접 찍는다 (외부 라이브러리 없음).
 charts: src/main.out
 	@python3 tools/plot.py
+
+cache: src/main.out
+	@bash tools/cache.sh
 
 debug: src/main.debug.out
 

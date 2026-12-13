@@ -2,7 +2,9 @@
 
 출처: 과제 1 저장소(doyun80292-dev/sort-compare-hw1)의 tools/svgchart.py.
 그 파일은 hw1-sample-2026 저장소의 tools/svgchart.py를 가져와 고친 것이다.
-이번에 바꾼 것: 계열 이름을 정렬 → 경로 탐색(bfs, dijkstra, astar)으로
+이번에 바꾼 것: 계열 이름을 정렬 → 경로 탐색(bfs, dijkstra, astar)으로 바꾸고,
+line_chart에 log_x · x_label · y_label · ref_lines 인자를 더하고, 범례 폭을 한글 글자
+폭으로 계산하게 하고, 위쪽 여백을 조금 넓힘. 나머지(축 · 눈금 · 막대 그리기)는 원본 그대로.
 """
 
 import math

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="420" viewBox="0 0 720 420" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif">
+  <rect width="720" height="420" fill="#fbfbf9"/>
+  <text x="20.0" y="30.0" font-size="16" fill="#24292f" text-anchor="start" font-weight="600">Dijkstra 힙만 키웠을 때 vs A* (n = 2,049)</text>
+  <text x="20.0" y="50.0" font-size="11.5" fill="#6e7781" text-anchor="start" font-weight="400">x = 덧넣은 원소 수 · 확장 순서는 그대로 · 맨 오른쪽 = 덧넣지 않은 A*</text>
+  <line x1="78.0" y1="358.0" x2="696.0" y2="358.0" stroke="#dfe1e4" stroke-width="1" stroke-dasharray="none"/>
+  <text x="68.0" y="362.0" font-size="10.5" fill="#6e7781" text-anchor="end" font-weight="400">0</text>
+  <line x1="78.0" y1="290.0" x2="696.0" y2="290.0" stroke="#dfe1e4" stroke-width="1" stroke-dasharray="none"/>
+  <text x="68.0" y="294.0" font-size="10.5" fill="#6e7781" text-anchor="end" font-weight="400">1K</text>
+  <line x1="78.0" y1="222.0" x2="696.0" y2="222.0" stroke="#dfe1e4" stroke-width="1" stroke-dasharray="none"/>
+  <text x="68.0" y="226.0" font-size="10.5" fill="#6e7781" text-anchor="end" font-weight="400">2K</text>
+  <line x1="78.0" y1="154.0" x2="696.0" y2="154.0" stroke="#dfe1e4" stroke-width="1" stroke-dasharray="none"/>
+  <text x="68.0" y="158.0" font-size="10.5" fill="#6e7781" text-anchor="end" font-weight="400">3K</text>
+  <line x1="78.0" y1="86.0" x2="696.0" y2="86.0" stroke="#dfe1e4" stroke-width="1" stroke-dasharray="none"/>
+  <text x="68.0" y="90.0" font-size="10.5" fill="#6e7781" text-anchor="end" font-weight="400">4K</text>
+  <line x1="78.0" y1="358.0" x2="696.0" y2="358.0" stroke="#6e7781" stroke-width="1" stroke-dasharray="none"/>
+  <text x="20.0" y="72.0" font-size="11.5" fill="#6e7781" text-anchor="start" font-weight="400">시간 (ms)</text>
+  <rect x="96.2" y="285.6" width="23.0" height="72.4" fill="#E69F00"/>
+  <text x="107.7" y="280.6" font-size="9.5" fill="#6e7781" text-anchor="middle" font-weight="400">1064</text>
+  <rect x="122.1" y="301.8" width="23.0" height="56.2" fill="#0072B2"/>
+  <text x="133.6" y="296.8" font-size="9.5" fill="#6e7781" text-anchor="middle" font-weight="400">826</text>
+  <text x="122.1" y="376.0" font-size="11.5" fill="#24292f" text-anchor="middle" font-weight="400">0</text>
+  <rect x="184.5" y="270.5" width="23.0" height="87.5" fill="#E69F00"/>
+  <text x="195.9" y="265.5" font-size="9.5" fill="#6e7781" text-anchor="middle" font-weight="400">1286</text>
+  <rect x="210.4" y="296.3" width="23.0" height="61.7" fill="#0072B2"/>
+  <text x="221.9" y="291.3" font-size="9.5" fill="#6e7781" text-anchor="middle" font-weight="400">907</text>
+  <text x="210.4" y="376.0" font-size="11.5" fill="#24292f" text-anchor="middle" font-weight="400">10K</text>
+  <rect x="272.7" y="268.9" width="23.0" height="89.1" fill="#E69F00"/>
+  <text x="284.2" y="263.9" font-size="9.5" fill="#6e7781" text-anchor="middle" font-weight="400">1311</text>
+  <rect x="298.7" y="284.6" width="23.0" height="73.4" fill="#0072B2"/>
+  <text x="310.2" y="279.6" font-size="9.5" fill="#6e7781" text-anchor="middle" font-weight="400">1080</text>
+  <text x="298.7" y="376.0" font-size="11.5" fill="#24292f" text-anchor="middle" font-weight="400">100K</text>
+  <rect x="361.0" y="264.6" width="23.0" height="93.4" fill="#E69F00"/>
+  <text x="372.5" y="259.6" font-size="9.5" fill="#6e7781" text-anchor="middle" font-weight="400">1373</text>
+  <rect x="387.0" y="287.8" width="23.0" height="70.2" fill="#0072B2"/>
+  <text x="398.5" y="282.8" font-size="9.5" fill="#6e7781" text-anchor="middle" font-weight="400">1032</text>
+  <text x="387.0" y="376.0" font-size="11.5" fill="#24292f" text-anchor="middle" font-weight="400">300K</text>
+  <rect x="449.3" y="268.8" width="23.0" height="89.2" fill="#E69F00"/>
+  <text x="460.8" y="263.8" font-size="9.5" fill="#6e7781" text-anchor="middle" font-weight="400">1312</text>
+  <rect x="475.3" y="286.1" width="23.0" height="71.9" fill="#0072B2"/>
+  <text x="486.8" y="281.1" font-size="9.5" fill="#6e7781" text-anchor="middle" font-weight="400">1057</text>
+  <text x="475.3" y="376.0" font-size="11.5" fill="#24292f" text-anchor="middle" font-weight="400">1M</text>
+  <rect x="537.6" y="251.4" width="23.0" height="106.6" fill="#E69F00"/>
+  <text x="549.1" y="246.4" font-size="9.5" fill="#6e7781" text-anchor="middle" font-weight="400">1567</text>
+  <rect x="563.6" y="274.9" width="23.0" height="83.1" fill="#0072B2"/>
+  <text x="575.1" y="269.9" font-size="9.5" fill="#6e7781" text-anchor="middle" font-weight="400">1222</text>
+  <text x="563.6" y="376.0" font-size="11.5" fill="#24292f" text-anchor="middle" font-weight="400">3M</text>
+  <rect x="625.9" y="142.8" width="23.0" height="215.2" fill="#E69F00"/>
+  <text x="637.4" y="137.8" font-size="9.5" fill="#6e7781" text-anchor="middle" font-weight="400">3165</text>
+  <rect x="651.9" y="294.5" width="23.0" height="63.5" fill="#0072B2"/>
+  <text x="663.3" y="289.5" font-size="9.5" fill="#6e7781" text-anchor="middle" font-weight="400">933</text>
+  <text x="651.9" y="376.0" font-size="11.5" fill="#24292f" text-anchor="middle" font-weight="400">A*</text>
+  <line x1="78.0" y1="390.0" x2="100.0" y2="390.0" stroke="#E69F00" stroke-width="2.4" stroke-dasharray="7 4"/>
+  <circle cx="89.0" cy="390.0" r="3" fill="#E69F00"/>
+  <text x="106.0" y="394.0" font-size="11.5" fill="#24292f" text-anchor="start" font-weight="400">도로망</text>
+  <line x1="158.5" y1="390.0" x2="180.5" y2="390.0" stroke="#0072B2" stroke-width="2.4" stroke-dasharray="none"/>
+  <circle cx="169.5" cy="390.0" r="3" fill="#0072B2"/>
+  <text x="186.5" y="394.0" font-size="11.5" fill="#24292f" text-anchor="start" font-weight="400">지형 비용</text>
+</svg>

@@ -23,6 +23,8 @@ typedef struct PathStats {
     size_t expanded;   /* 꺼내서 이웃을 본 칸 수 (= 확장 노드) */
     size_t pushes;     /* 큐/힙에 넣은 횟수 */
     size_t peakOpen;   /* 큐/힙이 가장 컸을 때 원소 수 */
+    size_t pops;       /* 큐/힙에서 꺼낸 횟수 (lazy deletion으로 버린 옛 기록 포함) */
+    size_t heapSteps;  /* 힙 siftUp · siftDown에서 원소를 한 칸 옮긴 횟수 (BFS는 0) */
     size_t extraBytes; /* 탐색에 따로 malloc한 메모리 (지도 자체는 뺌) */
     long cost;         /* 찾은 경로의 비용 합 (출발 칸 비용은 안 셈) */
     size_t steps;      /* 찾은 경로의 이동 횟수 */
@@ -54,6 +56,9 @@ void pathStatsReset(PathStats *s);
 /* 실험용 (과제 1의 quickSortPivot처럼 전역으로 둠): NULL이 아니면 확장한 칸에 1을 적는다.
  * 세 방식이 지도의 어디를 뒤졌는지 그림으로 그릴 때만 쓴다 */
 extern unsigned char *pathVisitMark;
+
+/* 실험용: NULL이 아니면 확장한 칸 번호를 확장한 순서대로 적는다 (w*h칸 필요) */
+extern int *pathExpandOrder;
 
 /* 경로가 올바른지: 이웃끼리 이어지고, 벽이 없고, 비용 합이 cost와 같은지 */
 int pathValid(const Grid *g, int start, int goal, const int *path, size_t len, long cost);
