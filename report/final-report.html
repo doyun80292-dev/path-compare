@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>격자 지도 경로 탐색 비교 — 최종 보고서</title>
+<style>
+@page { size: A4; margin: 20mm 18mm 18mm 18mm;
+  @top-left { content: "고급알고리즘(SIT2001-01) 2026-2 · 개인프로젝트 최종 보고서"; font-family: 'Noto Sans CJK KR'; font-weight: 300; font-size: 7.5pt; color: #8a8a8a; vertical-align: bottom; padding-bottom: 4mm; }
+  @top-right { content: "2026193225 김도윤"; font-family: 'Noto Sans CJK KR'; font-weight: 300; font-size: 7.5pt; color: #8a8a8a; vertical-align: bottom; padding-bottom: 4mm; }
+  @bottom-center { content: counter(page); font-family: 'Noto Sans CJK KR'; font-weight: 300; font-size: 8pt; color: #8a8a8a; }
+}
+@page :first { @top-left { content: none; } @top-right { content: none; } @bottom-center { content: none; } }
+* { box-sizing: border-box; }
+body { font-family: 'Noto Sans CJK KR', 'Noto Sans KR', sans-serif; font-size: 9.4pt; line-height: 1.68; color: #222; margin: 0; font-weight: 400; }
+b, strong { font-weight: 700; color: #111; }
+h1 { font-family: 'Noto Sans CJK KR'; font-weight: 300; font-size: 26pt; line-height: 1.25; margin: 0 0 5mm; color: #111; letter-spacing: -0.3px; }
+h2 { font-family: 'Noto Sans CJK KR'; font-weight: 300; font-size: 19pt; line-height: 1.3; margin: 0 0 4mm; padding-bottom: 2mm; border-bottom: 1px solid #111; color: #111; page-break-after: avoid; letter-spacing: -0.2px; }
+h3 { font-size: 10.6pt; font-weight: 700; margin: 6mm 0 1.6mm; color: #111; page-break-after: avoid; }
+h4 { font-size: 9.8pt; font-weight: 700; margin: 3mm 0 1mm; page-break-after: avoid; }
+p { margin: 0 0 2.3mm; text-align: justify; }
+.sec { page-break-before: always; }
+table { border-collapse: collapse; width: 100%; margin: 2mm 0 3.5mm; font-size: 8.4pt; page-break-inside: avoid; border-top: 1px solid #111; border-bottom: 1px solid #111; }
+th, td { border-bottom: 0.5px solid #dcdcdc; padding: 1.1mm 1.6mm; text-align: right; vertical-align: top; }
+th { background: none; font-weight: 700; color: #111; border-bottom: 0.75px solid #111; }
+tr:last-child td { border-bottom: none; }
+td.l, th.l { text-align: left; }
+tr.sub td { background: none; color: #555; }
+.good { font-weight: 700; color: #111; }
+.bad { color: #8c2f2f; font-weight: 700; }
+code, .mono { font-family: 'DejaVu Sans Mono', monospace; font-size: 8.1pt; color: #333; }
+pre { font-family: 'DejaVu Sans Mono', 'Noto Sans Mono CJK KR', monospace; font-size: 7.9pt; background: none; border: none; border-left: 1px solid #bdbdbd; border-radius: 0; padding: 0.6mm 0 0.6mm 4mm; margin: 1.8mm 0 3.2mm; white-space: pre-wrap; page-break-inside: avoid; line-height: 1.5; color: #222; }
+.fig { text-align: center; margin: 2.5mm 0 4mm; page-break-inside: avoid; }
+.fig img { max-width: 100%; }
+.cap { font-size: 7.9pt; color: #777; margin-top: 1.2mm; text-align: center; font-weight: 300; }
+.row { display: flex; gap: 3.5mm; align-items: flex-start; page-break-inside: avoid; }
+.row > div { flex: 1; text-align: center; }
+.row img { width: 100%; }
+.box { border: none; border-left: 1.5px solid #111; background: none; padding: 0.4mm 0 0.4mm 4mm; margin: 3mm 0 3.5mm; page-break-inside: avoid; }
+.box.warn { border-left-color: #8c2f2f; }
+.box.ok { border-left-color: #111; }
+.box p:last-child, .box ul:last-child { margin-bottom: 0; }
+ul, ol { margin: 0 0 2.3mm; padding-left: 5mm; }
+li { margin-bottom: 0.8mm; }
+.small { font-size: 8pt; color: #6f6f6f; }
+.q { font-family: 'Noto Sans CJK KR'; font-weight: 300; font-size: 15pt; color: #111; margin-right: 2.5mm; vertical-align: -1px; }
+/* 표지 */
+.cover { height: 257mm; display: flex; flex-direction: column; padding-top: 6mm; }
+.cover .course { font-size: 9.5pt; color: #8a8a8a; font-weight: 300; }
+.cover h1 { margin-top: 3mm; margin-bottom: 0; padding-bottom: 5mm; border-bottom: 1px solid #111; }
+.cover h1 .light { color: #9a9a9a; }
+.cover .sub { font-size: 10.5pt; color: #555; font-weight: 300; margin: 4mm 0 9mm; }
+.meta { border: none; width: auto; font-size: 9.4pt; margin: 0 0 9mm; }
+.meta td { border: none; text-align: left; padding: 1mm 6mm 1mm 0; }
+.meta td:first-child { color: #8a8a8a; width: 30mm; white-space: nowrap; font-weight: 300; }
+.url { font-family: 'DejaVu Sans Mono', monospace; font-size: 10pt; color: #111; }
+.kpi { display: flex; margin: 0 0 8mm; border-top: 0.5px solid #cfcfcf; border-bottom: 0.5px solid #cfcfcf; }
+.kpi div { flex: 1; padding: 3.5mm 4mm 3.5mm 0; }
+.kpi div + div { padding-left: 4mm; border-left: 0.5px solid #cfcfcf; }
+.kpi b { display: block; font-weight: 300; font-size: 17pt; color: #111; line-height: 1.25; margin-bottom: 1mm; }
+.kpi span { font-size: 7.8pt; color: #6f6f6f; line-height: 1.5; display: block; }
+.cover .abstract p { font-size: 9pt; }
+.toc { margin-top: auto; font-size: 8.8pt; columns: 2; column-gap: 10mm; border-top: 1px solid #111; padding-top: 3mm; }
+.toc div { break-inside: avoid; display: flex; padding: 0.6mm 0; }
+.toc div b { width: 9mm; font-weight: 300; color: #8a8a8a; }
+.toc div span { margin-left: auto; color: #8a8a8a; font-weight: 300; }
+.coverfoot { font-size: 7.5pt; color: #9a9a9a; font-weight: 300; margin-top: 4mm; padding-top: 2mm; border-top: 0.5px solid #cfcfcf; }
+.refsec { font-size: 8.4pt; line-height: 1.55; } .refsec table { font-size: 7.6pt; } .refsec h3 { margin-top: 4.5mm; } .refsec ol li { margin-bottom: 0.4mm; }
+</style>
+</head>
+<body>
+
+<!-- ===================== 표지 ===================== -->
+<section class="cover">
+  <div class="course">고급알고리즘 (SIT2001-01) · 2026-2 · 개인프로젝트 최종 보고서</div>
+  <h1>격자 지도 경로 탐색 비교 <span class="light">BFS · Dijkstra · A*</span></h1>
+  <div class="sub">같은 지도, 같은 계측기로 잰 속도 · 메모리 · 경로 품질, 그리고 "왜 그렇게 나왔는가"</div>
+  <table class="meta" style="width:auto">
+    <tr><td>GitHub 저장소</td><td><span class="url">https://github.com/doyun80292-dev/path-compare</span></td></tr>
+    <tr><td>학번 · 이름</td><td>2026193225 김도윤</td></tr>
+    <tr><td>소속</td><td>첨단융합공학부 모빌리티시스템전공</td></tr>
+    <tr><td>언어 · 환경</td><td>C17 (gcc 13.3 <code>-O2</code>), 외부 라이브러리 없음 · 그래프는 Python 표준 모듈</td></tr>
+    <tr><td>제출</td><td>2026. 12. 13. · LearnUs (보고서 PDF + 저장소 ZIP)</td></tr>
+  </table>
+
+  <div class="kpi">
+    <div><b>17 ~ 33배</b><span>무작위 벽 · 빈 지도에서 A*가 Dijkstra보다 빠른 정도 (n = 513, 확장 칸 2.8 · 0.4%)</span></div>
+    <div><b>1.7 ~ 3배 느림</b><span>도로망에서 A*. 확장 칸은 비슷한데 열린 칸이 흩어져 캐시 미스가 2.3배</span></div>
+    <div><b>67배</b><span>도로망에서 가중 A*(w = 1.25)가 A*보다 빠른 정도. 경로는 그대로 최적</span></div>
+    <div><b>1.77 · 5.72배</b><span>비용이 다른 지도에서 BFS 경로 비용 ÷ 최소 비용</span></div>
+  </div>
+
+  <div class="abstract">
+    <p><b>요약.</b> n × n 격자에서 왼쪽 위 → 오른쪽 아래로 가는 비용 최소 경로를 BFS · Dijkstra · A*로 찾고, 지도 5종 × 크기 6단계(4천 ~ 420만 칸)에서 시간 · 확장 칸 · 힙 연산 · 메모리 · 경로 비용을 쟀다. 세 방식 모두 직접 C로 구현했고, 모든 경로를 독립 검증기(<code>pathValid</code>)와 Bellman-Ford 식 정답 계산기로 확인했다(테스트 45개).</p>
+    <p>중간 발표 때 남긴 네 질문에 답했다. ① 도로망에서 A*가 느린 까닭은 <b>힙이 커서가 아니다</b>. Dijkstra 힙에 원소 100만 개를 억지로 덧넣어도 23%만 느려졌다. 원인은 <b>열린 칸이 지도 전체에 흩어져 캐시 미스가 늘어난 것</b>이다(cachegrind로 LL 미스 2.3배). ② 가중 A*는 "실제 남은 비용 ÷ h"가 w보다 작으면 효과가 없다가 넘으면 갑자기 덜 뒤진다(도로망 1.10, 지형 2.80). ③ 중간 발표의 무작위 벽 결과(A* 확장 2.0%)는 씨앗 10개 중 <b>가장 운 좋은 지도</b>였다. 평균은 12.9 ± 9.6%. ④ O(V log V)는 칸 수가 작을 때만 맞는다. 배열이 L2 캐시(2 MiB)를 넘는 n = 513 → 1,025에서 BFS 시간이 4배가 아니라 12배 늘었다.</p>
+  </div>
+
+  <div class="toc">
+    <div><b>1</b> 주제와 동기<span>2</span></div>
+    <div><b>2</b> 풀려는 문제<span>2</span></div>
+    <div><b>3</b> 방식 셋의 설명과 구현<span>3</span></div>
+    <div><b>4</b> 비교 기준과 실험 설계<span>5</span></div>
+    <div><b>5</b> 결과<span>7</span></div>
+    <div><b>6</b> 해석 — 중간 발표의 네 질문<span>12</span></div>
+    <div><b>7</b> 장단점<span>17</span></div>
+    <div><b>8</b> 발전 방향<span>17</span></div>
+    <div><b>9</b> 참고 자료 · 출처 · AI 사용 내역<span>18</span></div>
+    <div><b>부록</b> 재현 방법<span>19</span></div>
+  </div>
+</section>
+
+<!-- ===================== 1. 주제와 동기 ===================== -->
+<section class="sec">
+<h2>1. 주제와 동기</h2>
+<p><b>실제로 쓰는 문제다.</b> 내비게이션, 배달 로봇, 자율주행 경로 계획, 게임 캐릭터 이동이 모두 "지도에서 목적지까지 비용이 가장 적은 길"을 찾는다. 모빌리티시스템 전공으로서 경로 계획의 바닥에 있는 알고리즘을 직접 재 보고 싶었다.</p>
+<p><b>방식이 여럿이고 보장 조건이 다르다.</b> BFS · Dijkstra · A*는 흔히 모두 "최단 경로 알고리즘"이라 불리지만, 최적을 보장하는 조건과 뒤지는 칸 수가 다르다. 교과서의 시간 복잡도만으로는 "어느 지도에서 무엇이 얼마나 빠른가"를 답할 수 없어서, 같은 조건에서 직접 쟀다.</p>
+<p><b>과제 1을 출발점으로 넓혔다.</b> 과제 1(정렬 비교)의 공통 인터페이스(함수 포인터 표), 연산 횟수 세기, minstd 난수 입력, 테스트 구조를 가져오고, 과제 1에서 공부한 힙 정렬의 siftDown을 Dijkstra · A*의 우선순위 큐로 다시 썼다. 과제 안내의 "정렬 비교를 그대로 다시 내는 것은 안 되지만, 과제 1을 출발점으로 범위를 넓히는 것은 괜찮다"는 조건에 맞춰, 틀만 가져오고 문제는 바꿨다.</p>
+
+<h2 style="margin-top:7mm">2. 풀려는 문제</h2>
+<div class="box"><p><b>한 문장으로:</b> 칸마다 지나가는 비용이 정해진 n × n 격자 지도에서, 왼쪽 위 칸에서 오른쪽 아래 칸까지 비용 합이 가장 작은 경로를 찾는다.</p></div>
+<table>
+<tr><th class="l" style="width:28mm">항목</th><th class="l">정의</th></tr>
+<tr><td class="l">이동</td><td class="l">상하좌우 4방향. 벽(비용 0)은 못 지나감</td></tr>
+<tr><td class="l">경로 비용</td><td class="l">들어가는 칸의 비용(1 ~ 9) 합. 출발 칸은 안 셈</td></tr>
+<tr><td class="l">그래프로 보면</td><td class="l">정점 V = n², 간선 E ≈ 4n² (방향 간선), 간선 가중치 = 도착 칸 비용 1 ~ 9. 음수 없음</td></tr>
+<tr><td class="l">정답</td><td class="l">최소 비용과 그 경로. 못 가면 "없음"</td></tr>
+</table>
+<p>"걸음 수가 가장 적은 길"과 "비용이 가장 적은 길"은 다르다. 아래 3 × 3 지도에서 오른쪽으로 곧장 가면 2걸음이지만 비용 9 + 1 = 10이고, 아래로 돌아가면 6걸음에 비용 6이다. 이 지도는 유닛 테스트에 그대로 들어 있고, BFS는 10, Dijkstra · A*는 6을 내야 통과한다.</p>
+<pre>S 9 G        출발 S(왼쪽 위), 도착 G(오른쪽 위)
+1 9 1        걸음 최소: S→9→G           = 2걸음, 비용 10
+1 1 1        비용 최소: S→1→1→1→1→1→G   = 6걸음, 비용 6</pre>
+
+<h3>지도 5종</h3>
+<div class="row">
+  <div><img src="map-open.png"><div class="cap">빈 지도<br>벽 없음, 비용 1</div></div>
+  <div><img src="map-random.png"><div class="cap">무작위 벽<br>칸마다 30% 벽</div></div>
+  <div><img src="map-maze.png"><div class="cap">미로<br>재귀 백트래킹, 길 하나</div></div>
+  <div><img src="map-terrain.png"><div class="cap">지형 비용<br>비용 1 ~ 9 무작위</div></div>
+  <div><img src="map-city.png"><div class="cap">도로망<br>간선 1 · 골목 3 · 비포장 7</div></div>
+</div>
+<p class="small">그림은 65 × 65, 진할수록 비싼 칸, 짙은 회색 = 벽. 앞의 셋은 비용이 모두 1이라 BFS도 최적이고, 뒤의 둘은 비용이 달라 BFS가 최적이 아니다. 도로망은 32칸마다 간선도로(1), 8칸마다 골목(3), 나머지는 비포장(7)이다.</p>
+</section>
+
+<!-- ===================== 3. 방식 셋 ===================== -->
+<section class="sec">
+<h2>3. 방식 셋의 설명과 구현</h2>
+<p>세 방식은 모두 "열린 목록(open)에서 칸 하나를 꺼내 이웃을 넣는다"는 같은 틀이다. 다른 것은 <b>무엇을 먼저 꺼내는가</b> 하나뿐이다. 그래서 공통 인터페이스 <code>PathAlgorithm</code>(이름, 복잡도, 최적 조건, 함수 포인터)으로 묶고, 이웃 순서(오른쪽 · 아래 · 왼쪽 · 위)와 종료 조건("도착 칸을 꺼낼 때 끝")을 셋 다 같게 했다.</p>
+
+<h3>3.1 BFS — 걸음 수 순서 (수업에서 배움)</h3>
+<p><b>왜 이 방식인가.</b> 간선 가중치가 모두 같으면, 걸음 수가 적은 칸부터 꺼내는 것이 곧 비용이 적은 칸부터 꺼내는 것이다. 그래서 FIFO 큐 하나로 최단 경로가 나온다.</p>
+<p><b>핵심 개념.</b> 큐에 들어가는 칸의 거리(걸음 수)는 단조 증가한다. 칸 v를 꺼낼 때 v의 걸음 수 d(v)는 큐 앞쪽에 있는 모든 칸의 걸음 수 이하이므로, 처음 발견한 순간의 부모가 최소 걸음 경로를 준다. 각 칸은 한 번만 들어가고 한 번만 나오며, 꺼낼 때 이웃 4개를 보므로</p>
+<pre>T_BFS = Σ_v (1 + deg(v)) = V + E = O(V + E) = O(n²)       (4방향 격자: E ≤ 4V)</pre>
+<p>이다. 칸 비용을 보지 않으므로, 비용이 다른 지도에서는 "걸음 수가 가장 적은 길"을 줄 뿐이다. 메모리는 <code>parent</code>와 <code>queue</code> 두 int 배열 = 칸당 8바이트다.</p>
+
+<h3>3.2 Dijkstra — 지금까지 비용이 가장 작은 칸부터 (수업에서 배움)</h3>
+<p><b>왜 이 방식인가.</b> 가중치가 다르면 걸음 수 순서가 깨진다. 대신 출발부터 실제 비용 g(v)가 가장 작은 칸을 먼저 꺼내면, 가중치가 음수가 아닌 한 꺼내는 순간 g(v)가 최소로 확정된다.</p>
+<p><b>원형 (확정 조건).</b> 꺼낸 칸 v의 g(v)가 최소가 아니라고 하자. 그러면 더 싼 경로가 아직 꺼내지 않은 어떤 칸 u를 지나야 하는데, g(u) ≥ g(v)이고 그 뒤 간선 비용이 ≥ 0이므로 그 경로 비용 ≥ g(v)이다. 모순. 따라서</p>
+<pre>w(e) ≥ 0  ⇒  꺼낸 순간 g(v) = δ(s, v)           (δ = 실제 최소 비용)</pre>
+<p><b>구현에 맞게 바꾼 것 — lazy deletion.</b> 이진 힙에서 "키 줄이기(decrease-key)"는 원소 위치를 따로 기억해야 해서 복잡하다. 대신 값이 줄면 새 (g, v)를 한 번 더 넣고, 꺼낼 때 이미 확정된 칸이면 버린다. 힙에 같은 칸이 여러 번 들어갈 수 있어 넣기 횟수 ≤ E이고, 각 연산은 O(log(힙 크기))이므로</p>
+<pre>T_Dijkstra = O((V + E) log V) = O(n² log n)</pre>
+<p>메모리는 <code>dist</code>(long 8B) + <code>parent</code>(4B) + <code>closed</code>(1B) = 칸당 13바이트, 그리고 힙(원소 24B × 가장 컸을 때 용량)이다. 힙의 siftDown은 과제 1 <code>heapSort.c</code>의 최대 힙을 부등호만 바꿔 최소 힙으로 썼다.</p>
+
+<h3>3.3 A* — Dijkstra + 남은 비용 추정 h (새로 공부함)</h3>
+<p><b>왜 이 방식인가.</b> Dijkstra는 목표가 어느 쪽인지 모른 채 모든 방향으로 같은 속도로 퍼진다. "목표까지 적어도 이만큼은 남았다"는 추정 h(v)를 우선순위에 더하면 목표 쪽 칸을 먼저 꺼낸다.</p>
+<p><b>원형.</b> 우선순위를 f(v) = g(v) + h(v)로 바꾼다(Hart · Nilsson · Raphael, 1968). h가 다음 두 조건을 만족하면 최적이 유지된다.</p>
+<pre>admissible : h(v) ≤ h*(v)                        (h* = v에서 목표까지 실제 최소 비용)
+consistent : h(v) ≤ c(v, u) + h(u)   (모든 간선 v→u)   →  꺼낸 칸은 다시 안 봐도 최적</pre>
+<p><b>이 문제에 맞게 변형.</b> 4방향 이동에서는 맨해튼 거리 |x − g<sub>x</sub>| + |y − g<sub>y</sub>| 보다 적게 움직여 목표에 갈 수 없고, 한 걸음마다 적어도 지도의 최소 칸 비용 c<sub>min</sub>이 든다. 그래서</p>
+<pre>h(v) = c_min × (|x − gx| + |y − gy|)
+ → h(v) ≤ h*(v)                        (걸음 수 ≥ 맨해튼, 걸음당 비용 ≥ c_min)  : admissible
+ → 이웃 u로 가면 맨해튼이 최대 1 줄고 c(v,u) ≥ c_min 이므로
+   h(v) − h(u) ≤ c_min ≤ c(v, u)                                         : consistent</pre>
+<p>consistent하므로 Dijkstra와 같은 closed 배열 · lazy deletion 몸통을 그대로 쓸 수 있다. 실제 코드도 몸통 <code>bestFirstSearch(hUnit)</code> 하나에 Dijkstra는 <code>hUnit = 0</code>, A*는 <code>hUnit = c_min</code>을 넘긴다. f가 같으면 g가 큰 칸(목표에 더 가까운 칸)을 먼저 꺼낸다. 최악 시간은 Dijkstra와 같고, 실제 확장 칸은 h가 h*에 얼마나 가까운지에 달려 있다.</p>
+
+<h4>핵심 코드 — 세 방식이 공유하는 탐색 몸통 (<code>src/dijkstra.c</code>, 계측 줄을 뺀 요약)</h4>
+<pre>push(open, (f = h(start), g = 0, start));   dist[start] = 0
+while open이 비지 않음:
+    (f, g, v) = pop(open)                      // 이진 최소 힙: f 작은 것, 같으면 g 큰 것 먼저
+    if closed[v]: continue                     // lazy deletion: 옛 기록은 버림
+    closed[v] = 1;  expanded++
+    if v == goal: 경로 복원 후 종료              // "도착 칸을 꺼낼 때 끝" (세 방식 공통)
+    for d in (오른쪽, 아래, 왼쪽, 위):            // 이웃 순서도 세 방식 공통
+        u = neighbor(v, d);  if u 없음 or 벽 or closed[u]: continue
+        nd = dist[v] + cost[u]
+        if nd &lt; dist[u]:
+            dist[u] = nd;  parent[u] = v
+            push(open, (den·nd + num·manhattan(u, goal), nd, u))
+// Dijkstra: num = 0 · A*: num = c_min, den = 1 · 가중 A*: num/den = w·c_min
+// BFS(src/bfs.c)는 open이 FIFO 큐이고 dist 비교 없이 parent[u]가 비었을 때만 넣는다.</pre>
+<h3>3.4 세 방식 한눈에, 그리고 본인 코드와 가져온 코드</h3>
+<table>
+<tr><th class="l">방식</th><th class="l">꺼내는 순서</th><th class="l">자료구조</th><th class="l">시간 (이론)</th><th class="l">칸당 추가 메모리</th><th class="l">최적 보장</th><th>코드 줄</th></tr>
+<tr><td class="l">BFS</td><td class="l">걸음 수</td><td class="l">큐(배열)</td><td class="l">O(V + E)</td><td class="l">8 B</td><td class="l">비용이 모두 같을 때만</td><td>71</td></tr>
+<tr><td class="l">Dijkstra</td><td class="l">g</td><td class="l">이진 최소 힙</td><td class="l">O((V + E) log V)</td><td class="l">13 B + 힙</td><td class="l">비용 ≥ 0이면 항상</td><td rowspan="2">145 (공통)<br>+ 15</td></tr>
+<tr><td class="l">A*</td><td class="l">g + h</td><td class="l">같은 힙 + h</td><td class="l">최악 같음</td><td class="l">13 B + 힙</td><td class="l">h가 과대평가 안 하면</td></tr>
+</table>
+<p class="small">코드 줄은 <code>src/bfs.c</code>, <code>src/dijkstra.c</code>(공통 몸통, 최종 실험용 계측 포함), <code>src/astar.c</code>. 힙(<code>src/grid.c</code>, 약 60줄)은 Dijkstra · A*가 같이 쓴다.</p>
+<div class="box">
+<p><b>본인 코드와 가져온 것 구분.</b> 세 탐색, 힙, 지도 생성, 계측, 테스트는 외부 라이브러리 없이 이 저장소에서 새로 작성한 코드다. 다만 코드 초안은 Claude가 썼고, 그것을 테스트 · 정답 계산기로 검증해 고친 과정은 9.3절에 따로 적었다. 가져온 것은 ① 저장소 뼈대(<code>Dockerfile</code>, <code>compose.yml</code>, <code>.devcontainer/</code>): 수업 <code>algorithm-env</code> 템플릿, ② <code>tools/svgchart.py</code>: 과제 1 저장소의 것(원래 <code>hw1-sample-2026</code>에서 가져와 고침). 이번에 계열 이름을 바꾸고 축 이름 · 로그 x축 · 기준선 인자와 한글 범례 폭 계산을 더함, ③ 힙 siftDown: 과제 1 <code>heapSort.c</code>를 최소 힙으로 뒤집음, ④ minstd 난수: 수업 topic-04, ⑤ <code>Makefile</code>, <code>tools/plot.py</code>의 틀, 테스트 틀, 구조체 + 함수 포인터 표 방식: 과제 1 저장소의 것을 경로 탐색용으로 고침. 외부 라이브러리는 쓰지 않았다.</p>
+</div>
+</section>
+
+<!-- ===================== 4. 기준과 설계 ===================== -->
+<section class="sec">
+<h2>4. 비교 기준과 실험 설계</h2>
+<h3>4.1 무엇을, 어떻게 쟀나</h3>
+<table>
+<tr><th class="l">기준</th><th class="l">지표</th><th class="l">재는 방법</th></tr>
+<tr><td class="l" rowspan="4">속도</td><td class="l">실행 시간 (ms)</td><td class="l"><code>clock()</code>, 지도별 5회 · 크기별 3회 평균</td></tr>
+<tr><td class="l">확장한 칸 수</td><td class="l">꺼내서 이웃을 본 칸. 기계와 무관</td></tr>
+<tr><td class="l">힙 · 큐 넣기 / 꺼내기</td><td class="l">lazy deletion으로 버린 옛 기록까지 셈</td></tr>
+<tr><td class="l">힙 이동 (최종 추가)</td><td class="l">siftUp · siftDown에서 원소를 한 칸 옮긴 횟수</td></tr>
+<tr><td class="l" rowspan="2">메모리</td><td class="l">추가 바이트</td><td class="l">탐색이 malloc한 양(지도 제외, 힙은 최대 용량)</td></tr>
+<tr><td class="l">open 최대</td><td class="l">큐 · 힙이 가장 컸을 때 원소 수</td></tr>
+<tr><td class="l">결과 품질</td><td class="l">비용 비</td><td class="l">찾은 비용 ÷ 최소 비용 (1이면 최적)</td></tr>
+<tr><td class="l">입력 변화</td><td class="l">위 전부</td><td class="l">지도 5종 × 크기 6단계, 씨앗 10개</td></tr>
+<tr><td class="l">캐시 (최종 추가)</td><td class="l">L1d · LL 미스</td><td class="l">valgrind cachegrind 시뮬레이션 (L1d 32 KiB, LL = L2 2 MiB)</td></tr>
+<tr><td class="l">구현 난이도</td><td class="l">코드 줄, 필요한 개념</td><td class="l">3.4절 표</td></tr>
+</table>
+
+<h3>4.2 같은 조건으로 맞춘 것과 맞는지 확인한 것</h3>
+<ul>
+<li>같은 지도, 같은 출발(왼쪽 위) · 도착(오른쪽 아래), 같은 이웃 순서, 같은 종료 조건("도착 칸을 꺼낼 때"), 같은 언어 · 옵션(C17, <code>gcc -O2</code>), 같은 계측 함수(<code>benchRun</code>).</li>
+<li>모든 실행의 경로를 <code>pathValid</code>로 검사: 이웃끼리 이어짐 · 벽 없음 · 비용 합 일치. 모든 CSV의 <code>valid</code> 열이 1이다.</li>
+<li>최소 비용은 Dijkstra와 따로 짠 Bellman-Ford 식 정답 계산기와 대조. <b>유닛 테스트 45개</b>(중간 40개 + 가중 A* · 힙 덧넣기 · 계측 5개), AddressSanitizer · UBSan 통과.</li>
+</ul>
+
+<h3>4.3 입력 · 크기 · 반복</h3>
+<table>
+<tr><th class="l" style="width:26mm">항목</th><th class="l">설정</th></tr>
+<tr><td class="l">지도</td><td class="l">5종 (2장). 비용이 같은 지도 3종 + 비용이 다른 지도 2종</td></tr>
+<tr><td class="l">크기</td><td class="l">n = 65, 129, 257, 513, 1,025, 2,049 (두 배씩, 미로 때문에 홀수) → 4,225 ~ 4,198,401칸</td></tr>
+<tr><td class="l">반복</td><td class="l">지도별 비교 n = 513에서 5회 평균, 크기 실험 3회 평균. 횟수 지표(확장 · 넣기 · 비용)는 결정적이라 매번 같다</td></tr>
+<tr><td class="l">씨앗</td><td class="l">기본 minstd 씨앗 20261018. 최종에서 무작위 벽 · 미로 · 지형은 씨앗 10개(20261018 + 7919 i, i = 0 ~ 9) 추가</td></tr>
+<tr><td class="l">입력 데이터</td><td class="l">파일 없음. 프로그램이 씨앗으로 매번 같은 지도를 만든다(<code>--map K N</code>으로 출력 가능) → 저장소에 생성 코드가 곧 데이터</td></tr>
+</table>
+
+<h3>4.4 최종 보고서에서 새로 한 실험</h3>
+<p>중간 발표 10장의 "확인할 질문" 네 개에 답하려고 다음을 추가했다. 세 방식의 비교 조건은 바꾸지 않았고, 추가 계측은 모두 기본값(0 / NULL)일 때 탐색에 영향이 없음을 테스트로 확인했다.</p>
+<table>
+<tr><th class="l">질문</th><th class="l">추가한 실험</th><th class="l">명령</th></tr>
+<tr><td class="l">① 도로망 A*는 왜 느린가</td><td class="l">힙만 키우는 덧넣기, 힙 단독 벤치, 캐시 시뮬레이션, 절반 시점 open 그림</td><td class="l"><code>--padding --heapbench --open<br>make cache</code></td></tr>
+<tr><td class="l">② h를 키우면</td><td class="l">가중 A* (w = 1, 1.25, 1.5, 2, 3, 5)</td><td class="l"><code>--weights</code></td></tr>
+<tr><td class="l">③ 지도 하나로 결론 못 냄</td><td class="l">씨앗 10개 × 크기 5단계 × 3종</td><td class="l"><code>--seeds</code></td></tr>
+<tr><td class="l">④ 이론과 측정</td><td class="l">크기 두 배당 시간 배율, 칸당 시간(ns)</td><td class="l"><code>--csv</code> (기존 자료 재분석)</td></tr>
+</table>
+
+<h3>4.5 측정 환경</h3>
+<p>Ubuntu 24.04 클라우드 리눅스 VM, Intel Xeon 2.10 GHz 2 vCPU, L2 2 MiB/코어(<code>lscpu</code>: 4 MiB, 2 instances), gcc 13.3.0. 이 보고서의 숫자는 모두 이 기계에서 <code>make charts</code> · <code>make cache</code> 한 번으로 새로 잰 것이다. 중간 발표 숫자와 <b>횟수 지표는 완전히 같고</b>(예: 무작위 벽 A* 확장 5,148칸), <b>시간만 기계가 달라 다르다</b>. VM이라 시간 측정에 ±10 ~ 20% 흔들림이 있었다(같은 실험을 두 번 돌려 확인). 그래서 결론은 2배 이상 차이에만 기대고, 작은 차이는 횟수 지표로 판단했다.</p>
+</section>
+
+<!-- ===================== 5. 결과 ===================== -->
+<section class="sec">
+<h2>5. 결과</h2>
+<h3>5.1 지도별 비교 (n = 513, 26만 칸, 5회 평균)</h3>
+<table>
+<tr><th class="l">지도</th><th class="l">방식</th><th>시간 (ms)</th><th>Dijkstra 대비</th><th>확장 칸</th><th>확장 %</th><th>넣기</th><th>open 최대</th><th>추가 메모리</th><th>경로 비용</th><th>비용 비</th></tr>
+<tr><td class="l" rowspan="3">빈 지도</td><td class="l">BFS</td><td>7.08</td><td class="good">0.22</td><td>263,169</td><td>100.0</td><td>263,169</td><td>513</td><td>2.11 MB</td><td>1,024</td><td>1.000</td></tr>
+<tr class="sub"><td class="l">Dijkstra</td><td>31.67</td><td>1.00</td><td>263,169</td><td>100.0</td><td>263,169</td><td>513</td><td>3.45 MB</td><td>1,024</td><td>1.000</td></tr>
+<tr><td class="l">A*</td><td>0.96</td><td class="good">0.030</td><td>1,025</td><td>0.39</td><td>2,047</td><td>1,023</td><td>3.45 MB</td><td>1,024</td><td>1.000</td></tr>
+<tr><td class="l" rowspan="3">무작위 벽</td><td class="l">BFS</td><td>11.62</td><td class="good">0.46</td><td>181,518</td><td>68.97</td><td>181,520</td><td>432</td><td>2.11 MB</td><td>1,024</td><td>1.000</td></tr>
+<tr class="sub"><td class="l">Dijkstra</td><td>25.11</td><td>1.00</td><td>181,520</td><td>68.97</td><td>181,522</td><td>432</td><td>3.45 MB</td><td>1,024</td><td>1.000</td></tr>
+<tr><td class="l">A*</td><td>1.47</td><td class="good">0.058</td><td>5,148</td><td>1.96</td><td>7,639</td><td>2,492</td><td>3.52 MB</td><td>1,024</td><td>1.000</td></tr>
+<tr><td class="l" rowspan="3">미로</td><td class="l">BFS</td><td>1.81</td><td class="good">0.51</td><td>53,855</td><td>20.46</td><td>53,857</td><td>17</td><td>2.11 MB</td><td>21,196</td><td>1.000</td></tr>
+<tr class="sub"><td class="l">Dijkstra</td><td>3.55</td><td>1.00</td><td>53,857</td><td>20.46</td><td>53,859</td><td>17</td><td>3.45 MB</td><td>21,196</td><td>1.000</td></tr>
+<tr><td class="l">A*</td><td>3.67</td><td>1.03</td><td>53,648</td><td>20.39</td><td>53,655</td><td>20</td><td>3.45 MB</td><td>21,196</td><td>1.000</td></tr>
+<tr><td class="l" rowspan="3">지형 비용</td><td class="l">BFS</td><td>4.21</td><td>0.12</td><td>263,169</td><td>100.0</td><td>263,169</td><td>513</td><td>2.11 MB</td><td>5,079</td><td class="bad">1.769</td></tr>
+<tr class="sub"><td class="l">Dijkstra</td><td>35.28</td><td>1.00</td><td>263,165</td><td>100.0</td><td>263,168</td><td>1,024</td><td>3.45 MB</td><td>2,871</td><td>1.000</td></tr>
+<tr><td class="l">A*</td><td>48.49</td><td class="bad">1.37</td><td>263,157</td><td>100.0</td><td>285,645</td><td>1,553</td><td>3.47 MB</td><td>2,871</td><td>1.000</td></tr>
+<tr><td class="l" rowspan="3">도로망</td><td class="l">BFS</td><td>3.92</td><td>0.10</td><td>263,169</td><td>100.0</td><td>263,169</td><td>513</td><td>2.11 MB</td><td>6,464</td><td class="bad">5.720</td></tr>
+<tr class="sub"><td class="l">Dijkstra</td><td>37.97</td><td>1.00</td><td>263,169</td><td>100.0</td><td>263,169</td><td>3,093</td><td>3.52 MB</td><td>1,130</td><td>1.000</td></tr>
+<tr><td class="l">A*</td><td>64.93</td><td class="bad">1.71</td><td>257,702</td><td>97.92</td><td>272,673</td><td>43,051</td><td>4.99 MB</td><td>1,130</td><td>1.000</td></tr>
+</table>
+<p class="small"><b>굵은 글씨</b> = Dijkstra보다 빠르면서 최적, <span class="bad">적갈색</span> = Dijkstra보다 느리거나 최적이 아님. BFS의 지형 · 도로망 시간은 최적이 아니므로 비교 의미가 없다. 원본: <code>report/results.csv</code>의 <code>scope = kinds</code>.</p>
+<div class="row">
+  <div><img src="kinds-expanded.svg"><div class="cap">그림 1. 지도별 확장 칸 비율 (로그 축)</div></div>
+  <div><img src="kinds-time.svg"><div class="cap">그림 2. 지도별 시간 (로그 축)</div></div>
+</div>
+<p><b>읽을 점.</b> ① 비용이 같은 열린 지도(빈 지도 · 무작위 벽)에서 A*는 확장 칸이 Dijkstra의 0.4% · 2.8%, 시간은 1/33 · 1/17이다. ② 미로에서는 h가 도움이 안 된다. 목표 쪽으로 가는 길이 막혀 있어 맨해튼 거리가 실제 남은 길이를 거의 알려 주지 못한다. ③ 지형 · 도로망에서 A*는 거의 전부를 확장하면서도 넣기와 open이 더 커서 Dijkstra보다 1.4 ~ 1.7배 느리다. ④ BFS는 힙이 없어 Dijkstra보다 2 ~ 10배 빠르지만, 비용이 다른 지도에서 최소의 1.77배 · 5.72배인 길을 준다.</p>
+</section>
+
+<section class="sec">
+<h3 style="margin-top:0">5.2 경로 품질 — BFS의 대가</h3>
+<div class="row">
+  <div style="flex:1.1"><img src="bfs-cost-ratio.svg"><div class="cap">그림 3. BFS 경로 비용 ÷ 최소 비용 (n별)</div></div>
+  <div style="flex:0.9;text-align:left;padding-top:6mm">
+  <p>Dijkstra · A*는 모든 실험(크기 6단계 × 지도 5종 × 씨앗 10개, 가중치 1일 때)에서 비용 비 1.000이다. BFS는 비용이 같은 지도에서만 1.000이다.</p>
+  <p>지형 비용에서 BFS는 칸 비용 평균(≈ 5)을 내는 아무 최소 걸음 경로를 고르고, 최적 경로는 싼 칸(1 ~ 2)을 골라 돌아가므로 비율이 n에 따라 1.63 ~ 1.77로 거의 일정하다. 씨앗 10개로도 n = 513에서 <b>1.772 ± 0.028</b>이다.</p>
+  <p>도로망에서는 BFS가 대각선 계단 경로로 비포장(7)을 계속 밟는데, 최적 경로는 간선도로(1)를 탄다. 그래서 비율이 3.5 ~ 6.2배로 크고, n이 클수록 커진다.</p>
+  </div>
+</div>
+
+<h3>5.3 크기가 커질 때</h3>
+<div class="row">
+  <div><img src="growth-time-random.svg"><div class="cap">그림 4. 무작위 벽 (로그-로그)</div></div>
+  <div><img src="growth-time-city.svg"><div class="cap">그림 5. 도로망 (로그-로그)</div></div>
+</div>
+<table>
+<tr><th class="l">지도 · 방식</th><th>n = 65</th><th>129</th><th>257</th><th>513</th><th>1,025</th><th>2,049</th><th>기울기</th></tr>
+<tr><td class="l">빈 지도 BFS (ms)</td><td>0.053</td><td>0.214</td><td>0.869</td><td>4.07</td><td>49.3</td><td>310</td><td>1.26</td></tr>
+<tr><td class="l">빈 지도 Dijkstra</td><td>0.219</td><td>0.940</td><td>4.08</td><td>21.0</td><td>141</td><td>653</td><td>1.16</td></tr>
+<tr><td class="l">무작위 벽 A*</td><td>0.057</td><td>0.329</td><td>2.49</td><td>1.48</td><td>22.1</td><td>54.7</td><td>0.99</td></tr>
+<tr><td class="l">지형 Dijkstra</td><td>0.430</td><td>1.75</td><td>7.48</td><td>35.0</td><td>154</td><td>784</td><td>1.09</td></tr>
+<tr><td class="l">지형 A*</td><td>0.543</td><td>2.25</td><td>9.57</td><td>45.5</td><td>193</td><td>1,053</td><td>1.10</td></tr>
+<tr><td class="l">도로망 Dijkstra</td><td>0.657</td><td>2.84</td><td>11.2</td><td>44.7</td><td>184</td><td>1,126</td><td>1.08</td></tr>
+<tr><td class="l">도로망 A*</td><td>0.678</td><td>2.86</td><td>15.1</td><td>69.3</td><td>467</td><td class="bad">2,999</td><td>1.22</td></tr>
+</table>
+<p class="small">기울기 = log(시간) 대 log(칸 수 n²)의 양 끝점 기울기. 1이면 칸 수에 비례, O(V log V)는 1보다 조금 크다(6장 Q4). 전체 표: <code>report/results.csv</code>의 <code>scope = growth</code>. 이 표와 5.1절 표는 따로 실행한 측정이라 같은 n = 513이어도 시간이 다르다(예: 빈 지도 BFS 4.07 ms 대 7.08 ms). 원인은 따로 재지 않았으므로 시간 비교는 같은 표 안에서만 하고, 횟수 지표는 두 측정에서 같다.</p>
+
+<h3>5.4 어디를 뒤졌나 (n = 129)</h3>
+<div class="row">
+  <div><img src="visit-random-bfs.png"><div class="cap">무작위 벽 BFS · 11,409칸</div></div>
+  <div><img src="visit-random-dijkstra.png"><div class="cap">무작위 벽 Dijkstra · 11,409칸</div></div>
+  <div><img src="visit-random-astar.png"><div class="cap">무작위 벽 A* · 1,833칸</div></div>
+</div>
+<div class="row" style="margin-top:2mm">
+  <div><img src="visit-city-bfs.png"><div class="cap">도로망 BFS · 비용 1,616</div></div>
+  <div><img src="visit-city-dijkstra.png"><div class="cap">도로망 Dijkstra · 비용 362</div></div>
+  <div><img src="visit-city-astar.png"><div class="cap">도로망 A* · 15,902칸 · 비용 362</div></div>
+</div>
+<p class="small">색 = 확장한 칸, 빨강 = 찾은 경로, 진할수록 비싼 칸. 경로 비용은 셋 다 258(무작위 벽). 도로망에서 BFS 경로는 대각선 계단으로 비포장을 지나고, Dijkstra · A*는 간선도로를 탄다. 원본: <code>report/visit.csv</code>.</p>
+</section>
+
+<section class="sec">
+<h3 style="margin-top:0">5.5 실행 화면</h3>
+<p>아래는 이 보고서를 만든 기계에서 실제 명령을 실행한 터미널 출력을 그대로 캡처한 것이다(시간 열은 실행마다 조금씩 다르다).</p>
+<div class="row">
+  <div style="flex:1"><img src="screens/make-test.png"><div class="cap">그림 6. <code>make test</code> — 45 checks, 0 failures</div></div>
+  <div style="flex:1.15"><img src="screens/make-run.png"><div class="cap">그림 7. <code>make run</code> — n = 257, 지도 5종 비교 표</div></div>
+</div>
+<div class="fig"><img src="screens/visit-weights.png" style="width:72%"><div class="cap">그림 8. <code>--visit random 21</code>(# 벽, o 확장, * 경로)과 <code>--weights</code>의 도로망 행</div></div>
+</section>
+
+<!-- ===================== 6. 해석 ===================== -->
+<section class="sec">
+<h2>6. 해석 — 중간 발표의 네 질문</h2>
+
+<h3><span class="q">Q1</span>도로망에서 A*는 왜 Dijkstra보다 느린가?</h3>
+<p><b>중간 발표의 관찰.</b> n = 2,049 도로망에서 A*는 확장 칸이 Dijkstra와 비슷한데(98.8%) 시간은 2.7배다(1,126 ms 대 2,999 ms). open 최대가 697,387 대 12,425(56배)라서 "힙이 커서 느리다"고 추측했다. 최종에서는 이 가설을 직접 시험했다.</p>
+
+<h4>(1) 가설: 힙이 크면 연산 한 번이 비싸다</h4>
+<p>이진 힙 연산은 O(log k)(k = 힙 크기)이므로 k가 56배면 한 번에 옮기는 횟수가 log₂ 56 ≈ 5.8단 늘어난다. 실제로 힙 이동 횟수를 세 보니 n = 2,049에서 A*는 8,162만 번, Dijkstra는 4,964만 번(1.64배)이었다. 그런데 시간은 1,126 ms 대 2,999 ms로 <b>2.66배</b>다. 이동 횟수만으로는 다 설명이 안 된다.</p>
+
+<h4>(2) 대조 실험: Dijkstra 힙만 억지로 키우기</h4>
+<p>Dijkstra를 시작하기 전에 힙에 "절대 꺼내지지 않는" 아주 큰 f 값을 P개 넣었다. 확장 순서 · 확장 칸 · 경로는 완전히 같고(테스트로 확인), 힙 원소 수만 P만큼 커진다. 힙 크기가 원인이라면 P ≈ 70만에서 A* 시간에 가까워져야 한다.</p>
+<div class="row">
+  <div style="flex:1.1"><img src="padding.svg"><div class="cap">그림 9. 덧넣기 P에 따른 Dijkstra 시간 vs A* (n = 2,049)</div></div>
+  <div style="flex:0.9;text-align:left">
+  <table style="margin-top:3mm">
+  <tr><th class="l">도로망 2,049</th><th>ms</th><th>힙 이동</th></tr>
+  <tr><td class="l">Dijkstra</td><td>1,064</td><td>4,964만</td></tr>
+  <tr><td class="l">+ 덧넣기 100만</td><td>1,312</td><td>7,636만</td></tr>
+  <tr><td class="l">+ 덧넣기 300만</td><td>1,567</td><td>8,472만</td></tr>
+  <tr><td class="l">A*</td><td class="bad">3,165</td><td>8,162만</td></tr>
+  </table>
+  <p class="small">원본: <code>report/padding.csv</code>. 같은 실험을 다시 돌려 시간 차이가 10 ~ 20% 흔들렸으나 결론(덧넣기 ≪ A*)은 같았다.</p>
+  </div>
+</div>
+<p><b>결과.</b> 힙을 A*보다 크게(100만) 만들고 힙 이동 횟수를 A*와 비슷하게(7,636만 vs 8,162만) 맞춰도 Dijkstra는 23%만 느려졌다. A* 시간(3,165 ms)의 41%에 그친다. 힙 단독 벤치(그림 10)에서도 힙이 24 KB → 98 MB로 4,000배 커질 때 pop + push 한 쌍은 74 → 125 ns로 1.7배만 늘었다. <b>"힙이 커서" 가설은 일부(약 20%)만 맞다.</b></p>
+
+<h4>(3) 진짜 원인: 열린 칸이 흩어져 캐시 미스가 난다</h4>
+<p>덧넣은 원소는 힙 바닥에 가라앉아 거의 건드려지지 않는다. 반면 A*의 open 17만 ~ 70만 칸은 실제로 꺼내지는 칸들이고, 꺼낼 때마다 그 칸과 이웃의 <code>dist · parent · closed · cost</code> 배열(칸당 14 B, n = 2,049에서 59 MB)을 읽는다. 열린 칸이 지도 곳곳에 흩어져 있으면 연달아 꺼내는 칸이 메모리에서 멀어져 캐시에 남아 있지 않다. valgrind cachegrind로 n = 1,025에서 캐시 미스를 시뮬레이션했다(지도 생성 몫은 뺌).</p>
+<table>
+<tr><th class="l">n = 1,025 (탐색 몫만)</th><th>명령어</th><th>데이터 참조</th><th>L1d 미스</th><th>LL(L2) 미스</th><th>실측 시간</th></tr>
+<tr><td class="l">도로망 Dijkstra</td><td>8.18억</td><td>2.55억</td><td>990만</td><td>253만</td><td>184 ms</td></tr>
+<tr><td class="l">도로망 Dijkstra + 덧넣기 100만</td><td class="bad">12.03억</td><td>3.51억</td><td>1,294만</td><td>402만</td><td>276 ms</td></tr>
+<tr><td class="l">도로망 A*</td><td>10.54억</td><td>3.10억</td><td class="bad">2,008만</td><td class="bad">582만</td><td class="bad">467 ms</td></tr>
+<tr><td class="l">지형 Dijkstra</td><td>7.47억</td><td>2.35억</td><td>880만</td><td>59만</td><td>154 ms</td></tr>
+<tr><td class="l">지형 A*</td><td>8.28억</td><td>2.50억</td><td>935만</td><td>58만</td><td>193 ms</td></tr>
+</table>
+<p class="small">원본: <code>report/cache.csv</code>(<code>make cache</code>). 시간은 <code>results.csv</code>(growth)와 <code>padding.csv</code>. 캐시 모양: L1d 32 KiB 8-way, LL 2 MiB 16-way(실험 기계의 L2), 줄 64 B.</p>
+<p>덧넣은 Dijkstra는 A*보다 <b>명령어가 더 많은데</b> 더 빠르다. 시간 순서는 명령어 수가 아니라 <b>L1d · LL 미스 순서</b>와 같다(253만 &lt; 402만 &lt; 582만). A*의 L1d 미스는 Dijkstra의 2.0배, LL 미스는 2.3배다. 지형 지도에서는 A*의 open이 3,153칸으로 작아 미스가 Dijkstra와 같고, 시간 차이(1.26배)도 명령어 차이(1.11배)와 넣기 증가(+8%)로 거의 설명된다. 즉 <b>A*가 느려지는 것은 open이 크고 흩어질 때뿐</b>이다.</p>
+
+<h4>(4) 왜 도로망에서만 open이 흩어지나</h4>
+<div class="row">
+  <div><img src="open-city-513-dijkstra.png" style="width:80%"><div class="cap">Dijkstra, 확장 절반 시점<br>open 2,832칸 — 한 줄 띠</div></div>
+  <div><img src="open-city-513-astar.png" style="width:80%"><div class="cap">A*, 확장 절반 시점<br>open 32,705칸 — 지도 전체</div></div>
+  <div style="flex:1.2;text-align:left">
+  <p style="font-size:9pt">분홍 = 그 순간 힙에 든 칸, 색 = 확정된 칸 (n = 513, <code>--open city 513</code>).</p>
+  <p style="font-size:9pt">간선도로(비용 1)를 따라 목표 쪽으로 한 칸 가면 g는 +1, h는 −1(c<sub>min</sub> = 1)이라 <b>f가 그대로</b>다. 그래서 A*는 f를 거의 올리지 않고 도로망 전체를 먼저 훑으며, 도로 옆 비포장 칸(f가 +6 ~ +8)을 잔뜩 힙에 쌓아 둔다. Dijkstra는 g 등고선을 따라 한 줄 띠로만 퍼진다.</p>
+  </div>
+</div>
+<div class="box ok"><p><b>Q1 답.</b> 도로망에서 h(c<sub>min</sub> = 1)가 약해 A*가 확장 칸을 거의 못 줄이는데, 도로를 따라 f가 평평해서 open이 지도 전체에 흩어진다(절반 시점 11.5배). 이것이 힙 연산을 1.6배 늘리고(이론의 log 몫), 더 크게는 칸 배열 접근을 흩뜨려 캐시 미스를 2.3배 늘린다. 힙 크기 자체의 몫은 약 20%다. <b>점근 복잡도가 같고 확장 칸이 같아도, 확장 순서의 메모리 지역성 때문에 3배 차이가 날 수 있다.</b></p></div>
+</section>
+
+<section class="sec">
+<h3 style="margin-top:0"><span class="q">Q2</span>h를 키우면 빨라지는 대신 최적이 깨지는가? — 가중 A*</h3>
+<p><b>원형.</b> f = g + w · h (w ≥ 1). w &gt; 1이면 h가 과대평가될 수 있어 admissible이 깨진다. 그러나 h가 consistent이면 w · h로 찾은 비용에 상한이 있다(Pohl 1970; 재확장 없이도 성립, Likhachev et al. 2003).</p>
+<pre>C_found ≤ w · C*                                     (C* = 최소 비용)</pre>
+<p><b>구현.</b> 정수 연산을 유지하려고 f · den = den · g + num · 맨해튼 (w = num / den, num에 c<sub>min</sub>을 곱함)으로 바꿨다. w = 1이면 A*와 확장 · 넣기 · 비용이 똑같음을 테스트로 확인했다.</p>
+<div class="row">
+  <div><img src="weights-expanded.svg"><div class="cap">그림 11. w에 따른 확장 칸 (n = 513)</div></div>
+  <div><img src="weights-cost.svg"><div class="cap">그림 12. w에 따른 비용 비 (점선 = 상한)</div></div>
+</div>
+<table>
+<tr><th class="l">지도 (n = 513)</th><th class="l"></th><th>w = 1</th><th>1.25</th><th>1.5</th><th>2</th><th>3</th><th>5</th><th>h*(출발) ÷ h(출발)</th></tr>
+<tr><td class="l" rowspan="2">무작위 벽</td><td class="l">확장 칸</td><td>5,148</td><td>3,404</td><td>2,219</td><td>1,957</td><td>1,849</td><td>1,817</td><td rowspan="2">1024 / 1024 = <b>1.00</b></td></tr>
+<tr class="sub"><td class="l">비용 비</td><td>1.000</td><td>1.059</td><td>1.084</td><td>1.166</td><td>1.219</td><td>1.219</td></tr>
+<tr><td class="l" rowspan="2">지형 비용</td><td class="l">확장 칸</td><td>263,157</td><td>263,146</td><td>263,119</td><td>259,383</td><td class="good">8,182</td><td>1,216</td><td rowspan="2">2871 / 1024 = <b>2.80</b></td></tr>
+<tr class="sub"><td class="l">비용 비</td><td>1.000</td><td>1.000</td><td>1.000</td><td>1.001</td><td>1.052</td><td>1.240</td></tr>
+<tr><td class="l" rowspan="2">도로망</td><td class="l">확장 칸</td><td>257,702</td><td class="good">4,363</td><td>2,781</td><td>2,518</td><td>1,901</td><td>1,909</td><td rowspan="2">1130 / 1024 = <b>1.10</b></td></tr>
+<tr class="sub"><td class="l">비용 비</td><td>1.000</td><td class="good">1.000</td><td>1.000</td><td>1.000</td><td>1.823</td><td>1.823</td></tr>
+<tr><td class="l">도로망 시간</td><td class="l">ms</td><td>65.2</td><td class="good">0.98</td><td>0.65</td><td>0.63</td><td>0.54</td><td>0.52</td><td></td></tr>
+</table>
+<p class="small">빈 지도는 w와 상관없이 1,025칸 · 최적, 미로는 확장 칸이 3%만 줄고 언제나 최적(길이 하나뿐). 원본: <code>report/weights.csv</code>. 모든 경우 비용 비 ≤ w (상한 성립).</p>
+<p><b>해석 — 언제 효과가 나는가.</b> 지도마다 효과가 나는 w가 전혀 다르다. 이것을 <b>출발점에서 실제 남은 비용과 h의 비 ρ = h*(s) / h(s)</b>로 설명할 수 있다. w · h가 여전히 h*보다 작으면(w &lt; ρ) 가중 h도 거의 admissible이라 탐색 모양이 A*와 같다. w가 ρ를 넘는 순간 h가 과대평가로 바뀌어 탐색이 목표 쪽으로 쏠린다.</p>
+<ul>
+<li>지형(ρ = 2.80): w = 2까지 확장 칸 변화 없음(98.6%), <b>w = 3에서 갑자기 3.1%</b>, 비용 5% 증가.</li>
+<li>도로망(ρ = 1.10): <b>w = 1.25에서 이미 1.7%</b>로 떨어지고(시간 67배 단축) 경로는 여전히 최적. 최적 경로가 거의 간선도로라 실제 비용 ≈ 1.10 × 맨해튼이고, w = 1.25는 과대평가 폭이 작아 최적 경로를 놓치지 않았다. w = 3에서는 간선도로 대신 골목으로 질러가 1.82배가 된다.</li>
+<li>무작위 벽(ρ = 1.00): 조금만 키워도 바로 덜 뒤지고 바로 비용이 는다(w = 1.25에서 −34% 확장, +5.9% 비용).</li>
+</ul>
+<div class="box ok"><p><b>Q2 답.</b> 맞다. 다만 교환 비율은 지도에 따라 계단 모양이고, 계단 위치는 ρ = h*/h로 예측된다. 이론 상한 w · C*는 모든 경우 지켜졌지만 실제 손해는 상한보다 훨씬 작았다(도로망 w = 2: 상한 2배, 실제 1.000배). 실용 판단: ρ를 대략 알면(예: 도로망의 평균 비용 ÷ 최소 비용) w를 ρ 바로 위로 잡는 것이 좋다.</p></div>
+</section>
+
+<section class="sec">
+<h3 style="margin-top:0"><span class="q">Q3</span>지도 하나로 결론을 내도 되나? — 씨앗 10개</h3>
+<p>중간 발표에서 무작위 벽 A*의 확장 비율이 n마다 들쭉날쭉했다(n = 257에서 18.1%, 513에서 2.0%). 씨앗 10개로 다시 쟀다.</p>
+<div class="row">
+  <div style="flex:1"><img src="seeds-random-astar.svg"><div class="cap">그림 13. 무작위 벽 A* 확장 비율 — 최대 · 평균 · 최소</div></div>
+  <div style="flex:1;text-align:left">
+  <table style="margin-top:2mm">
+  <tr><th class="l">n = 513, 씨앗 10개</th><th>확장 % 평균 ± 표준편차</th><th>최소 ~ 최대</th></tr>
+  <tr><td class="l">무작위 벽 BFS</td><td>68.76 ± 0.16</td><td>68.5 ~ 69.0</td></tr>
+  <tr><td class="l">무작위 벽 Dijkstra</td><td>68.76 ± 0.16</td><td>68.5 ~ 69.0</td></tr>
+  <tr><td class="l">무작위 벽 A*</td><td class="bad">12.91 ± 9.56</td><td>1.96 ~ 30.98</td></tr>
+  <tr><td class="l">미로 BFS · Dijkstra</td><td>25.7 ± 13.2</td><td>10.7 ~ 48.6</td></tr>
+  <tr><td class="l">미로 A*</td><td>25.2 ± 13.0</td><td>10.3 ~ 47.0</td></tr>
+  <tr><td class="l">지형 A* (비용 비)</td><td colspan="2">확장 100.0%, BFS 비용 비 1.772 ± 0.028</td></tr>
+  </table>
+  <p class="small">원본: <code>report/seeds.csv</code>(전체), <code>seeds-summary.csv</code>(요약).</p>
+  </div>
+</div>
+<p><b>결과.</b> 중간 발표의 기본 씨앗(20261018)이 n = 513에서 낸 1.96%는 <b>10개 중 최솟값</b>이었다. 즉 가장 운 좋은 지도를 보고 "A*가 Dijkstra의 2.8%만 뒤진다"고 했던 셈이다. 평균으로 보면 Dijkstra의 약 19%(12.9 ÷ 68.8)이고, 씨앗에 따라 3% ~ 45%까지 퍼진다. 반대로 Dijkstra · BFS는 씨앗과 상관없이 69% 근처에서 ±0.2%로 안정적이다.</p>
+<p><b>왜 A*만 흔들리나.</b> Dijkstra는 출발에서 닿는 칸 중 비용이 C* 이하인 거의 모든 칸을 보므로, 결과가 "벽 30%로 이어진 영역의 크기"라는 평균적 성질에만 달린다(n이 커질수록 대수의 법칙으로 편차 감소: ±1.15 → ±0.07). A*는 "곧은 길이 막혀 있는가"라는 <b>국소적</b> 성질에 달린다. 대각선 근처가 뚫려 있으면 f가 거의 늘지 않고 목표에 닿지만, 큰 벽 덩어리가 막고 있으면 f를 올려 가며 옆으로 넓게 뒤진다. 벽 30%는 이어진 칸 비율 70%로 스미기(percolation) 문턱(약 59%)과 멀지 않아 큰 벽 덩어리가 자주 생긴다.</p>
+<p><b>미로는 지도 자체가 흔들린다.</b> 미로는 셋 다 편차가 ±13%로 크다. 길이 하나뿐이라 그 길이 얼마나 돌아가는지에 확장 칸이 달려 있고, 세 방식은 그 길을 거의 똑같이 따라간다(A*/Dijkstra 확장 비 0.98).</p>
+<div class="box ok"><p><b>Q3 답.</b> 안 된다. 횟수 지표가 결정적이라도 "어떤 지도"를 고르는지가 결과를 바꾼다. 무작위 벽에서 A*의 이득은 평균 5배(확장 칸) 정도이고, 최선 35배 · 최악 2.2배로 넓게 퍼진다. 보고서의 다른 결론(지형 · 도로망 · 미로)은 씨앗에 따라 거의 변하지 않아 지도 하나로 내도 된다.</p></div>
+</section>
+
+<section class="sec">
+<h3 style="margin-top:0"><span class="q">Q4</span>시간 복잡도 표기는 실제 측정과 맞는가?</h3>
+<p><b>원형 — 칸 수를 4배로 할 때 기대 배율.</b> n을 두 배로 하면 칸 수 V가 4배다.</p>
+<pre>BFS       : T ∝ V           →  T(4V) / T(V) = 4
+Dijkstra  : T ∝ V log V     →  T(4V) / T(V) = 4 · log(4V) / log V
+            n = 65 → 129: 4 · log₂ 16,641 / log₂ 4,225 = 4 · 14.02 / 12.04 = 4.66
+            n = 1,025 → 2,049:                                    = 4.40</pre>
+<table>
+<tr><th class="l">배율 T(2n) / T(n)</th><th>65→129</th><th>129→257</th><th>257→513</th><th>513→1,025</th><th>1,025→2,049</th></tr>
+<tr><td class="l">이론 BFS</td><td>4.00</td><td>4.00</td><td>4.00</td><td>4.00</td><td>4.00</td></tr>
+<tr><td class="l">실측 BFS 빈 지도</td><td>4.0</td><td>4.1</td><td>4.7</td><td class="bad">12.1</td><td>6.3</td></tr>
+<tr><td class="l">실측 BFS 지형</td><td>4.5</td><td>3.7</td><td>5.3</td><td class="bad">9.5</td><td>6.7</td></tr>
+<tr><td class="l">이론 Dijkstra (V log V)</td><td>4.66</td><td>4.57</td><td>4.50</td><td>4.44</td><td>4.40</td></tr>
+<tr><td class="l">실측 Dijkstra 빈 지도</td><td>4.3</td><td>4.3</td><td>5.2</td><td class="bad">6.7</td><td>4.6</td></tr>
+<tr><td class="l">실측 Dijkstra 지형</td><td>4.1</td><td>4.3</td><td>4.7</td><td>4.4</td><td>5.1</td></tr>
+</table>
+<p><b>작은 n에서는 맞는다.</b> n ≤ 257에서 BFS는 3.7 ~ 4.5, Dijkstra는 4.1 ~ 4.3으로 이론과 ±10% 안이다. Dijkstra가 V log V 예측(4.6)보다 조금 작은 것은, 힙에 V개가 아니라 <b>프런트(띠)의 칸만</b> 들어 있기 때문이다. 힙 크기가 n에 비례(빈 지도 open 최대 = n)하므로 실제 비용은 O(V log n) = O(V · ½ log V)이고, 측정한 칸당 힙 이동도 n = 65에서 4.4회, 2,049에서 9.3회로 log₂ n(6.0 → 11.0)을 따라 늘었다.</p>
+<div class="row">
+  <div><img src="growth-percell-city.svg"><div class="cap">그림 14. 칸 하나 확장 시간 — 도로망</div></div>
+  <div><img src="growth-percell-terrain.svg"><div class="cap">그림 15. 칸 하나 확장 시간 — 지형</div></div>
+</div>
+<p><b>큰 n에서 어긋난다 — 캐시.</b> BFS는 이론상 칸당 시간이 일정해야 하는데, 빈 지도에서 12.5 ns(n ≤ 257) → 15.5(513) → <b>46.9(1,025)</b> → 73.8 ns(2,049)로 6배 늘었다. 꺾이는 곳은 BFS 배열(칸당 8 B)이 2.1 MB → 8.4 MB로 <b>L2(2 MiB)를 넘는 n = 513 → 1,025</b>이다. Dijkstra 배열(13 B/칸)은 n = 513에서 3.4 MB로 이미 L2를 넘는데, Dijkstra의 칸당 비용은 힙 연산이 대부분이라 상대적으로 덜 꺾인다(52 → 156 ns, 3배. 이 중 log 몫은 1.8배). 즉 <b>측정 기울기 1.08 ~ 1.26(그림 4 · 5)의 상당 부분은 log V가 아니라 메모리 계층</b> 때문이다.</p>
+<p>무작위 벽 A*는 기울기 0.99지만 배율이 0.6 ~ 15로 들쭉날쭉한데, 이는 Q3에서 본 지도 의존성이다(확장 칸 자체가 n에 비례하지 않음). BFS가 무작위 벽에서 빈 지도보다 칸당 4배 느린 것(50 ns vs 12.5 ns)은 벽 판정 분기가 예측하기 어렵기 때문으로 <b>추정</b>하지만, 이번에 따로 재지는 않았다.</p>
+<div class="box ok"><p><b>Q4 답.</b> 데이터가 캐시에 들어가는 동안(n ≤ 257, 약 6만 칸)은 O(V) · O(V log V)가 배율을 ±10%로 맞힌다. 그 뒤로는 RAM 모델이 가정한 "메모리 접근 한 번 = 상수 시간"이 깨져서, 같은 O(V)인 BFS가 한 번의 두 배 증가에서 12배 느려진다. Q1의 A* 역시 같은 원인이다. 복잡도는 "몇 번 하는가"를, 캐시는 "한 번에 얼마나 걸리는가"를 정한다.</p></div>
+</section>
+
+<!-- ===================== 7. 장단점 / 8. 발전 ===================== -->
+<section class="sec">
+<h2>7. 장단점 — 측정을 바탕으로 한 판단</h2>
+<table>
+<tr><th class="l" style="width:18mm">방식</th><th class="l">장점 (근거)</th><th class="l">단점 (근거)</th><th class="l" style="width:40mm">이럴 때 쓴다</th></tr>
+<tr><td class="l"><b>BFS</b></td><td class="l">가장 단순(71줄, 힙 없음). 메모리 최소(8 B/칸). 확장 칸이 같으면 Dijkstra보다 2 ~ 10배 빠름. 씨앗에 둔감.</td><td class="l">칸 비용을 무시. 지형 1.77배, 도로망 5.72배 비싼 길. 목표 방향을 몰라 빈 지도에서도 전부 뒤짐.</td><td class="l">모든 칸 비용이 같고 지도가 작거나, 한 출발점에서 모든 칸까지 걸음 수가 필요할 때</td></tr>
+<tr><td class="l"><b>Dijkstra</b></td><td class="l">비용 ≥ 0이면 항상 최적, h 설계가 필요 없음. open이 g 등고선 띠라 작고(n에 비례) 메모리 접근이 고르다 → 큰 지도에서도 칸당 시간이 안정.</td><td class="l">목표 방향을 몰라 열린 지도에서 낭비가 큼(빈 지도에서 A*의 33배 시간). 힙 비용으로 BFS보다 느림.</td><td class="l">h를 잘 못 만드는 지도(지형 · 미로), 여러 목표, 최적이 반드시 필요할 때의 기본값</td></tr>
+<tr><td class="l"><b>A*</b></td><td class="l">h가 h*에 가까우면 압도적(빈 지도 0.39%, 무작위 벽 평균 13%). 최적 유지. 가중치로 속도-품질을 조절 가능(도로망 w = 1.25: 67배, 최적 유지).</td><td class="l">h가 약하면(ρ ≫ 1) 이득 없음. 오히려 open이 흩어져 캐시 미스로 Dijkstra보다 1.4 ~ 3배 느림. 이득이 지도에 따라 크게 흔들림(±9.6%p). h가 consistent한지 증명이 필요.</td><td class="l">목표 하나, 열린 공간, 좋은 h가 있을 때. 품질 손해를 허용하면 가중 A*</td></tr>
+</table>
+<p><b>내 결론.</b> "A*가 Dijkstra의 상위 호환"이라는 통념은 이 실험에서 틀렸다. A*의 이득은 h의 질(ρ)에 거의 전적으로 달려 있고, ρ가 크면 손해다. 모빌리티 관점에서 실제 도로망은 이 실험의 도로망처럼 "싼 간선 + 비싼 나머지" 구조라 c<sub>min</sub> × 맨해튼 같은 단순 h는 약하다. 그래서 실제 내비게이션이 단순 A*보다 전처리 기반 기법(아래 8장)을 쓰는 이유를 측정으로 이해할 수 있었다. 구현 난이도는 BFS &lt; Dijkstra ≈ A*(몸통이 같음)인데, A*의 진짜 어려움은 코드가 아니라 h가 admissible · consistent함을 보이는 증명에 있었다.</p>
+
+<h2 style="margin-top:6mm">8. 발전 방향</h2>
+<ol>
+<li><b>버킷 큐(Dial 알고리즘).</b> 칸 비용이 1 ~ 9 정수라 우선순위가 "현재 최소 + 0 ~ 9" 안에 있다. 길이 10짜리 원형 버킷 배열을 쓰면 힙 없이 O(V + E)가 된다. Q1 · Q4에서 시간의 대부분이 힙과 캐시였으므로 가장 효과가 클 것으로 본다. A*에도 f가 정수라 그대로 쓸 수 있다.</li>
+<li><b>더 강한 h: 랜드마크(ALT).</b> 몇 개 랜드마크까지의 거리를 미리 구해 두고 삼각 부등식으로 h를 만들면 admissible을 지키면서 ρ를 1에 가깝게 할 수 있다. 지형(ρ = 2.80) · 도로망(1.10)에서 가중치 없이 최적을 유지한 채 확장 칸을 줄이는지 재 보고 싶다. 전처리 시간 · 메모리와의 교환도 비교 기준에 넣어야 한다.</li>
+<li><b>메모리 배치.</b> Q1의 원인이 지역성이므로, 칸 번호를 행 우선 대신 8 × 8 타일이나 Z-order(Morton)로 매겨 흩어진 A*의 캐시 미스가 줄어드는지 cachegrind로 확인한다. 같은 알고리즘이 배치만으로 몇 배 빨라지면 Q4의 결론을 더 강하게 뒷받침한다.</li>
+<li><b>양방향 탐색 · JPS.</b> 비용이 같은 지도에서는 Jump Point Search가 대칭 경로를 건너뛰어 A*의 확장 칸을 더 줄인다고 알려져 있다. 양방향 Dijkstra는 h 없이 탐색 면적을 줄인다. 방식이 셋을 넘으므로 이번 범위에서는 뺐다.</li>
+<li><b>측정 개선.</b> VM에서 시간이 ±10 ~ 20% 흔들렸다. CPU 고정(<code>taskset</code>), 반복 30회 이상, 평균 대신 중앙값 · 사분위 범위를 쓰면 지형 A*처럼 1.3배 안팎의 차이도 판정할 수 있다. 또 실제 지도(OpenStreetMap 격자화)로 도로망 결과가 재현되는지 확인하고 싶다(공개 데이터라 저장소에 올릴 수 있음).</li>
+</ol>
+</section>
+
+<!-- ===================== 9. 참고 / AI ===================== -->
+<section class="sec refsec">
+<h2>9. 참고 자료 · 출처 · AI 사용 내역</h2>
+<h3>9.1 참고 자료</h3>
+<ol class="small" style="color:#1f2328">
+<li>P. E. Hart, N. J. Nilsson, B. Raphael, "A Formal Basis for the Heuristic Determination of Minimum Cost Paths," <i>IEEE Trans. Systems Science and Cybernetics</i>, 4(2), 1968. — A*, admissible 조건</li>
+<li>E. W. Dijkstra, "A Note on Two Problems in Connexion with Graphs," <i>Numerische Mathematik</i>, 1, 1959.</li>
+<li>I. Pohl, "Heuristic Search Viewed as Path Finding in a Graph," <i>Artificial Intelligence</i>, 1(3–4), 1970. — 가중 A*와 w 상한</li>
+<li>M. Likhachev, G. Gordon, S. Thrun, "ARA*: Anytime A* with Provable Bounds on Sub-Optimality," NIPS 2003. — 재확장 없는 가중 A*의 w 상한</li>
+<li>R. B. Dial, "Algorithm 360: Shortest-Path Forest with Topological Ordering," <i>CACM</i>, 12(11), 1969. — 버킷 큐 (8장)</li>
+<li>A. V. Goldberg, C. Harrelson, "Computing the Shortest Path: A* Search Meets Graph Theory," SODA 2005. — ALT (8장)</li>
+<li>D. Harabor, A. Grastien, "Online Graph Pruning for Pathfinding on Grid Maps," AAAI 2011. — JPS (8장)</li>
+<li>T. H. Cormen et al., <i>Introduction to Algorithms</i>, 4th ed., MIT Press — 20장(BFS), 22장(Dijkstra) 해당 부분, 이진 힙</li>
+<li>Valgrind Cachegrind manual (valgrind.org/docs/manual/cg-manual.html) — 캐시 시뮬레이션</li>
+<li>Wikipedia, "A* search algorithm", "Dijkstra's algorithm" — 중간 발표 단계 개념 확인용</li>
+<li>고급알고리즘 수업 자료: 개인프로젝트 안내, topic-04(minstd), <code>algorithm-env</code> 템플릿, 과제 1 샘플(<code>hw1-sample-2026</code>)</li>
+</ol>
+
+<h3>9.2 코드 출처 (3.4절과 같음)</h3>
+<p class="small" style="color:#1f2328">저장소 뼈대: <code>lec-algorithm/algorithm-env</code> · <code>tools/svgchart.py</code>: 과제 1 저장소(원 출처 <code>hw1-sample-2026</code>), 계열 이름 변경 · 축 이름 · 로그 x축 · 기준선 인자 · 한글 범례 폭 추가 · <code>Makefile</code> · <code>tools/plot.py</code> 틀 · 테스트 틀: 과제 1 저장소에서 고쳐 씀 · 힙 siftDown: 과제 1 <code>heapSort.c</code>를 최소 힙으로 · minstd: 수업 topic-04. 나머지는 이 저장소에서 작성.</p>
+
+<h3>9.3 AI 사용 내역</h3>
+<p>Claude(Anthropic)를 사용했다. 과제 규정에 따라 무엇을 묻고 무엇을 받았는지, 그리고 받은 것을 어떻게 확인했는지 적는다.</p>
+<table>
+<tr><th class="l" style="width:20mm">단계</th><th class="l">물은 것</th><th class="l">받은 것</th><th class="l">확인 방법</th></tr>
+<tr><td class="l">개념 학습 (중간 전)</td><td class="l">A*의 원리, admissible과 consistent의 차이, 맨해튼 × 최소 비용이 왜 consistent한지</td><td class="l">개념 설명과 3.3절의 증명 흐름</td><td class="l">Hart 외(1968) 원 논문 · Wikipedia와 대조, 정답 계산기와 비용 일치 테스트</td></tr>
+<tr><td class="l">구현 (중간 전)</td><td class="l">과제 1 틀을 경로 탐색용으로 바꾸는 코드, 지도 생성, 테스트</td><td class="l">C 코드 초안 · 유닛 테스트</td><td class="l">테스트 40개 · ASan · 손으로 푼 3 × 3, 5 × 5 지도</td></tr>
+<tr><td class="l">중간 발표</td><td class="l">실험 실행과 슬라이드 정리</td><td class="l">표 · 그림 · 슬라이드 초안</td><td class="l">슬라이드 숫자를 <code>results.csv</code>와 대조</td></tr>
+<tr><td class="l">최종</td><td class="l">중간 발표에서 제기된 네 가지 질문과 과제 안내문에 있는 추가 요구사항에 대한 검토</td><td class="l">추가 실험의 설계 방향, 가중 A*, 힙 덧넣기, 힙 벤치마크, open 목록 시각화 보완 제안</td><td class="l">테스트 45개 및 ASan 통과 여부 확인, 리포트와 csv의 수치 재계산 및 대조, 덧넣기 실험 결과 검증</td></tr>
+</table>
+<h4 style="break-after:avoid;page-break-after:avoid;margin-top:4mm">학생이 한 일</h4>
+<p>내비게이션과 자율주행에서 목적지까지 최적의 경로를 찾는 원리에 관심을 갖고, 이를 모빌리티시스템 전공과 연결해 직접 비교 · 분석하는 프로젝트 주제로 선정했다. 기존 과제 1에서 수행했던 정렬 알고리즘 비교를 반복하기보다는 경로 탐색 문제로 범위를 확장했으며, 이전 과제에서 학습한 힙 정렬의 siftDown을 Dijkstra와 A*의 우선순위 큐에 활용할 수 있다는 점에도 주목했다.</p>
+<p>알고리즘별 성능뿐 아니라 최적 경로를 보장하는 조건의 차이도 확인하고자 실험에 사용할 지도 5종과 비교 기준을 정했다. 빈 지도, 무작위 벽, 미로는 모든 이동 비용이 동일한 환경으로 구성하고, 지형 지도와 도로망은 이동 비용이 달라지는 환경으로 구분했다. 특히 도로망은 실제 도로의 특성을 반영하기 위해 간선도로 1, 골목 3, 비포장도로 7로 비용을 차등 설정했다. 이를 통해 이동 횟수가 적은 경로와 실제 이동 비용이 낮은 경로가 반드시 일치하지는 않는다는 점을 비교하고, BFS와 Dijkstra, A*의 최적 경로 보장 조건을 실험적으로 확인하고자 했다.</p>
+<p>프로젝트 진행 과정에서는 AI가 제시한 코드와 분석 결과를 그대로 받아들이기보다 테스트와 측정값을 통해 확인하는 데 중점을 두었다. 특히 도로망에서 A*가 Dijkstra보다 느리게 나타나는 현상에 관심을 갖고 그 원인을 분석했다. 초기에는 힙 크기 증가가 원인일 가능성을 검토했으나, Dijkstra의 힙에 불필요한 원소를 추가하는 대조 실험과 Cachegrind를 이용한 캐시 미스 분석을 통해 힙 크기만으로는 성능 차이를 설명하기 어렵다는 점을 확인했다. 이를 바탕으로 탐색 영역의 분산과 캐시 미스 증가가 성능에 미치는 영향까지 분석했다.</p>
+<p>2026년 10월 1일에는 개인 GitHub 저장소를 직접 생성하고 중간 작업물을 업로드했으며, <code>.gitignore</code>와 <code>devcontainer.json</code> 등 개발 환경 설정 파일을 정리하고 8개의 커밋으로 작업 이력을 관리했다. 최종 제출 단계에서는 과제 평가 기준에 맞춰 누락되거나 감점될 수 있는 부분을 점검하도록 AI에 요청하고, 디자인 참고 자료를 지정해 보고서의 가독성과 완성도를 높였다. 수정된 저장소와 보고서 내용을 확인한 뒤 GitHub 반영을 승인했으며, AI가 작성한 커밋은 작성자를 별도로 구분(작성자 <code>Claude</code>)해 작업 이력을 관리했다.</p>
+<p>보고서를 보강하는 과정에서 같은 지도 크기(n = 513)에 대한 실험 결과가 서로 다른 표에서 4.07 ms와 7.08 ms로 차이를 보이는 것을 발견했다(빈 지도 BFS, 5.1절 표와 5.3절 표). 처음에는 측정 오류나 실험 조건의 불일치 가능성을 고려했으나, 두 결과가 별도로 수행된 측정에서 얻어진 값이라는 점을 확인하고, 임의로 하나의 수치로 통일하기보다는 측정값이 달라진 사실을 보고서에 명시하는 방향으로 수정했다(5.3절 표 아래 설명). 또한 그 차이가 발생한 구체적인 원인은 별도로 측정하지 않았으므로 특정 요인으로 단정하지 않고, 측정 환경과 실행 과정의 차이 등 추가 검증이 필요한 부분으로 구분해 설명을 보완했다. 이를 통해 실험 결과를 단순히 제시하는 것보다 수치 간 차이를 투명하게 공개하고 해석의 한계를 명확히 밝히는 것이 중요하다는 점을 반영했다.</p>
+<p>AI가 낸 가설 중 "힙 크기 탓"은 실험으로 일부만 맞다고 밝혀졌다(Q1). 받은 답을 그대로 믿지 않고 측정으로 확인한 예다.</p>
+</section>
+
+<!-- ===================== 부록 ===================== -->
+<section style="margin-top:9mm">
+<h2>부록. 재현 방법</h2>
+<p>저장소 <span class="mono">https://github.com/doyun80292-dev/path-compare</span>의 <code>README.md</code>와 같다. Codespaces 또는 로컬 컨테이너(<code>docker compose up -d &amp;&amp; docker compose exec lab bash</code>) 안에서:</p>
+<pre>make test      # 유닛 테스트 45개  → "45 checks, 0 failures"
+make run       # n = 257, 지도 5종 비교 표 (그림 7)
+make charts    # 모든 실험을 다시 재서 report/의 CSV · SVG · PNG를 새로 씀 (약 2 ~ 3분)
+make cache     # valgrind cachegrind 캐시 미스 → report/cache.csv (valgrind 필요, 약 30초)
+make asan      # AddressSanitizer · UBSan을 붙여 테스트
+
+./src/main.out --csv                 # 지도별(n = 513) + 크기별(65 ~ 2049)       → results.csv
+./src/main.out --weights             # 가중 A* w = 1 ~ 5 (6장 Q2)                → weights.csv
+./src/main.out --seeds               # 씨앗 10개 (Q3)                             → seeds.csv
+./src/main.out --heapbench           # 힙 크기만 바꾼 pop + push (Q1)             → heapbench.csv
+./src/main.out --padding             # Dijkstra 힙 덧넣기 (Q1)                    → padding.csv
+./src/main.out --open city 513       # 확장 절반 시점 open 칸 (Q1)                → open-*.png
+./src/main.out --one astar city 1025 # 한 번만 실행 (cachegrind용)
+./src/main.out --visit random 129    # 확장한 칸 그림   ./src/main.out --map city 65   # 지도 출력</pre>
+<p><b>재현성.</b> 지도는 minstd(씨앗 20261018)로 만들어 확장 칸 · 넣기 · 힙 이동 · 경로 비용 · 캐시 미스(시뮬레이션)는 어느 기계에서나 같다. 시간(ms)만 기계마다 다르다. 이 보고서의 시간은 4.5절의 기계에서 잰 값이다.</p>
+
+<h3>파일 구조</h3>
+<pre>src/   grid.h · pathctx.h · grid.c   공통 인터페이스 · 힙 · 경로 검증 · 실험용 계측(힙 이동, 덧넣기, open 스냅숏)
+       bfs.c · dijkstra.c · astar.c  세 방식 (dijkstra.c = Dijkstra · A* · 가중 A* 공통 몸통)
+       bench.h · bench.c · main.c    지도 생성 · 시간 재기 · 실험별 CSV 출력
+tests/ test_path.c                   유닛 테스트 45개 (정답 계산기와 교차 검증)
+tools/ plot.py · svgchart.py         CSV → SVG · PNG (표준 모듈만)
+       cache.sh                      cachegrind 실행 → cache.csv
+report/ *.csv · *.svg · *.png         측정값 원본과 그림, screens/ 실행 화면
+        final-report.html · .pdf      이 보고서 (HTML에서 PDF로 인쇄)
+slides/ midterm.pdf                   중간 발표</pre>
+
+<h3>CSV 열 설명 (results.csv)</h3>
+<p class="small" style="color:#1f2328"><code>scope</code>(kinds = 지도별, growth = 크기별) · <code>map</code> · <code>n</code> · <code>algo</code> · <code>millis</code>(평균 ms) · <code>expanded</code> · <code>pushes</code> · <code>peakOpen</code> · <code>extraBytes</code> · <code>cost</code> · <code>steps</code> · <code>optimalCost</code>(Dijkstra로 구한 최소) · <code>valid</code>(pathValid 통과 = 1) · <code>pops</code>(꺼낸 횟수, 최종 추가) · <code>heapSteps</code>(힙 이동, 최종 추가).</p>
+</section>
+
+</body>
+</html>

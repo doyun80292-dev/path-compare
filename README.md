@@ -91,4 +91,4 @@ slides/                          중간 발표 PDF
 - minstd 난수: 수업 topic-04
 - A*: Hart, Nilsson, Raphael, "A Formal Basis for the Heuristic Determination of Minimum Cost Paths" (1968)
 - 가중 A*의 비용 상한: Pohl (1970), Likhachev et al., "ARA*" (2003)
-- AI: 코드 · 테스트 작성, 실험 실행, 발표 자료 · 최종 보고서 작성에 Claude(Anthropic)를 사용함. 내역은 최종 보고서 9.3절
+- AI: Claude(Anthropic)를 개념 학습, 코드 · 테스트 초안 작성, 실험 실행 · 슬라이드 정리, 추가 실험 설계 검토, 보고서 작성 보조(초안 · 디자인 정리)에 사용함. 자세한 내역은 최종 보고서 9.3절
